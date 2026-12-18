@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unknot case study, Yevhen Aleksandrov</title>
+<meta name="description" content="Unknot case study by Yevhen Aleksandrov, mobile product designer.">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/base.css">
+<style>
+/* Unknot theme: quiet paper tones, Newsreader for headlines, Instrument Sans for text, one teal accent. */
+:root{--font:"Instrument Sans",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif;--bg:#f1f2f0;--surf:#f9faf8;--ink:#1c2629;--text2:#5a6569;--text3:#8a9497;--line:#dde1de;--accent:#2f6b66;--soft:#dce8e5;--cur:#2f6b66;--cur-big:rgba(47,107,102,.14)}
+body{font-family:var(--font);background:var(--bg);color:var(--ink)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.02em}
+.band{padding:120px 0;position:relative}.band.s{background:var(--surf)}
+.hd{display:grid;grid-template-columns:590fr 488fr;column-gap:122px;align-items:end;margin-bottom:64px}
+.kick{font:600 13px/1.3 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 22px}
+.hd h2,.intro h2,.side h2{font-size:50px;line-height:1.08}
+.hd>p,.side p.lead{margin:0;font-size:18px;line-height:1.55;color:var(--text2)}
+svg.thr{display:block;width:100%;height:auto;overflow:visible;color:var(--ink)}.thr-dot{fill:var(--accent)}
+.ph{display:block;aspect-ratio:1/var(--a,2.075);position:relative}
+.ph img{position:absolute;left:-22%;top:-2.9%;width:144%;max-width:none;height:auto;pointer-events:none}
+.cap{margin:20px 0 0}.cap b{display:block;font:600 17px/1.4 var(--font)}.cap span{display:block;font-size:14px;line-height:1.45;color:var(--text2);margin-top:2px}
+.row4{display:grid;grid-template-columns:repeat(4,minmax(0,var(--pw,250px)));justify-content:space-between;align-items:start}
+.row4>div{opacity:0;transform:translateY(50px);transition:opacity .7s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i)*.12s)}.row4.in>div{opacity:1;transform:none}
+@media (min-width:901px){:root{--pw:clamp(160px,calc((100vh - 480px)*.44),250px);--hw:clamp(170px,calc((100vh - 200px)*.4),300px)}}
+@media (min-width:901px) and (max-height:960px){.band{padding:76px 0}.hd{margin-bottom:36px}.hd h2,.intro h2,.side h2{font-size:42px}.kick{margin-bottom:16px}}
+@media (max-width:900px){.band{padding:56px 0}.hd{grid-template-columns:1fr;row-gap:16px;margin-bottom:28px}.hd h2,.intro h2,.side h2{font-size:34px}.hd>p{font-size:16px}
+ .row4{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 56px 8px;gap:56px}.row4>div{flex:0 0 62%;scroll-snap-align:center;min-width:0;opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.row4>div{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.bar .contacts a{color:var(--text2)}.bar .contacts a:first-child{color:var(--ink)}
+.pg{display:flex;align-items:center;gap:10px;font:500 12px/1 var(--font);color:var(--text3);white-space:nowrap}
+.pg svg.thr{width:124px}
+@media (max-width:900px){.bar .contacts{display:none}.bar .menu{background:var(--surf);white-space:nowrap;flex:none}.bar .wrap{gap:10px}.bar .wrap>a:first-child{flex:none;width:24px;overflow:hidden}.bar .wrap>a:first-child img{max-width:none}.pg span{display:none}.pg svg.thr{width:110px}}
+</style>
+<header class="bar">
+  <div class="wrap">
+    <a href="../../index.html" aria-label="Yevhen Aleksandrov, home"><img src="../../img/logo.svg" alt="Yevhen Aleksandrov" width="184" height="24"></a>
+    <div class="pg" aria-hidden="true"><svg class="thr" id="pgThr" data-u="0" data-w="1.6"></svg><span>scroll to untangle</span></div>
+    <nav class="contacts">
+      <a class="ul" href="../../index.html">All cases</a>
+      <a class="ul" href="mailto:aleksandrovyevhen@gmail.com">Email me</a>
+      <a class="ul" href="https://t.me/artaleksandrov">Chat on Telegram</a>
+      <a class="ul" href="https://www.linkedin.com/in/yevhen-aleksandrov-52471526b/">LinkedIn</a>
+    </nav>
+    <a class="menu" href="../../index.html">All cases</a>
+  </div>
+</header>
+
+<style>
+.hero{padding:90px 0 110px;overflow:hidden}
+.hero .top{display:grid;grid-template-columns:692fr 488fr;gap:20px;align-items:end}
+.hero .name{font:600 22px/1 var(--font);margin:0 0 18px}
+.hero h1{font-size:84px;line-height:1.08;letter-spacing:-.025em;max-width:8.3em}
+.hero .sub{font-size:18px;line-height:1.55;color:var(--text2);margin:0}
+.hero .big{margin:34px 0 48px}.hero .big path{stroke-dasharray:1;stroke-dashoffset:1;animation:drawT 2.4s cubic-bezier(.5,0,.2,1) .2s forwards}.hero .big .thr-dot{opacity:0;animation:fadeIn .4s 2.4s forwards}
+@keyframes drawT{to{stroke-dashoffset:0}}@keyframes fadeIn{to{opacity:1}}
+.hero .phones{display:flex;justify-content:center;gap:calc(var(--hw,300px)*.2)}
+.hero .phones>div{width:var(--hw,300px);flex:none;opacity:0;transform:translateY(90px);animation:upP 1.1s var(--ease) forwards}
+.hero .phones>div:nth-child(1){animation-delay:.5s}.hero .phones>div:nth-child(2){animation-delay:.7s}.hero .phones>div:nth-child(3){animation-delay:.9s}
+@keyframes upP{to{opacity:1;transform:none}}
+.hero .phones small{display:flex;gap:10px;font:500 14px/1 var(--font);color:var(--text2);margin-bottom:16px}.hero .phones small b{color:var(--accent);font-weight:500}
+@media (min-width:901px) and (max-height:960px){.hero{padding:48px 0 70px}.hero h1{font-size:64px}.hero .big{margin:18px 0 28px}.hero .big svg{max-height:70px}}
+@media (max-width:900px){.hero{padding:36px 0 56px}.hero .top{grid-template-columns:1fr}.hero h1{font-size:44px}.hero .sub{font-size:16px}.hero .big{margin:24px 0 32px}.hero .phones{--hw:27vw;gap:5vw}.hero .phones small{font-size:11px;gap:5px}}
+@media (prefers-reduced-motion:reduce){.hero .phones>div{opacity:1;transform:none}.hero .big path{stroke-dashoffset:0}.hero .big .thr-dot{opacity:1}}
+</style>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="top"><div><p class="name">unknot</p><h1>A journal that untangles your thoughts</h1></div><p class="sub">iOS and Android app designed from scratch: onboarding, guided sessions, two paywall variants and one design system</p></div>
+    <div class="big"><svg class="thr" id="heroThr" data-u="0" data-w="2.2"></svg></div>
+    <div class="phones" id="heroPh">
+      <div data-s="-.03"><small><b>1</b>Tangled</small><span class="ph" style="--a:2.0766"><img src="img/welcome.webp" alt="" loading="eager" decoding="async"></span></div><div data-s=".02"><small><b>2</b>Loosening</small><span class="ph" style="--a:2.0766"><img src="img/ready.webp" alt="" loading="eager" decoding="async"></span></div><div data-s="-.015"><small><b>3</b>Clear</small><span class="ph" style="--a:2.0766"><img src="img/summary.webp" alt="" loading="eager" decoding="async"></span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.intro{display:grid;grid-template-columns:488fr 590fr;column-gap:122px}
+.intro .lead{font:400 26px/1.35 var(--serif);margin:0 0 36px}
+.meta3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-top:1px solid var(--line);padding-top:36px}
+.meta3 small{display:block;font-size:13px;color:var(--text3);margin-bottom:4px}.meta3 b{font-weight:500;font-size:15px;line-height:1.5}
+.decs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:80px}
+.decs div{background:var(--bg);border-radius:20px;padding:24px;min-height:176px}
+.decs small{font:italic 400 22px/1 var(--serif);color:var(--accent)}.decs p{margin:28px 0 0;font:500 17px/1.53 var(--font)}
+@media (max-width:900px){.intro{grid-template-columns:1fr;row-gap:20px}.intro .lead{font-size:21px;margin-bottom:24px}.meta3{grid-template-columns:1fr 1fr;padding-top:24px}.meta3>:last-child{grid-column:1/-1}.decs{grid-template-columns:1fr;gap:12px;margin-top:36px}.decs div{min-height:0}.decs p{margin-top:16px}}
+</style>
+<section class="band s" id="overview">
+  <div class="wrap">
+    <div class="intro rv"><div><p class="kick">Overview</p><h2>Designed from scratch for two platforms</h2></div>
+      <div><p class="lead">Unknot is a reflection journal that helps people untangle their thoughts through short guided sessions. I designed onboarding without an account wall, the guided sessions, two paywall variants for an A/B test and one design system that feels native on both platforms.</p><div class="meta3"><div><small>Role</small><b>Product designer</b></div><div><small>Platform</small><b>iOS and Android</b></div><div><small>Scope</small><b>User flow, onboarding, guided sessions, A/B paywalls, core screens, design system</b></div></div></div></div>
+    <div class="decs"><div class="rv"><small>01</small><p>No account wall before the first guided session</p></div><div class="rv" style="--d:.08s"><small>02</small><p>A thread that untangles with each answer shows progress instead of streaks and progress bars</p></div><div class="rv" style="--d:.16s"><small>03</small><p>One design system with navigation and controls native to both iOS and Material 3</p></div></div>
+  </div>
+</section>
+
+<style>
+.pinx{height:340vh;position:relative}
+.pinx .stick{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.pinx .hd{margin-bottom:36px}
+.track{display:flex;gap:64px;align-items:flex-start;padding-left:max(var(--pad),calc((100vw - 1200px)/2));width:max-content;will-change:transform}
+.stepx{width:var(--fw,270px);flex:none}
+.stepx .cap{display:grid;grid-template-columns:34px 1fr;margin-top:22px}.stepx .cap i{font:italic 400 20px/1.2 var(--serif);color:var(--accent);grid-row:1/3}.stepx .cap b{font-size:16px}
+.track .loop{font:500 14px/1.4 var(--font);color:var(--accent);width:240px;flex:none;padding-right:120px;box-sizing:content-box;margin:calc(var(--fw,270px)*1.0375 - 20px) 0 0}
+.fline{height:2px;background:var(--line);margin-top:36px}.fline b{display:block;height:100%;width:10%;background:var(--ink)}
+@media (min-width:901px){:root{--fw:clamp(150px,calc((100vh - 470px)*.44),270px)}}
+@media (max-width:900px){.pinx{height:auto}.pinx .stick{position:static;height:auto;display:block;padding:56px 0;overflow:visible}.trackwrap{overflow-x:auto;scroll-snap-type:x mandatory}.track{gap:40px;padding:0 56px}.stepx{width:62vw;scroll-snap-align:center}.track .loop{align-self:center;padding-right:40px;margin:0}.fline{display:none}}
+</style>
+<section class="pinx" id="flow">
+  <div class="stick"><div id="flowFit">
+    <div class="wrap"><div class="hd"><div><p class="kick">User flow</p><h2>Two answers lead straight to a first session</h2></div><p>Onboarding picks a session, the paywall shows what it unlocks, and every summary lands in the journal</p></div></div>
+    <div class="trackwrap"><div class="track" id="track">
+      <div class="stepx"><span class="ph" style="--a:2.0766"><img src="img/welcome.webp" alt="" loading="eager" decoding="async"></span><p class="cap"><i>01</i><b>Welcome</b><span>The idea in one line</span></p></div>
+      <div class="stepx"><span class="ph" style="--a:2.0742"><img src="img/q1.webp" alt="" loading="lazy" decoding="async"></span><p class="cap"><i>02</i><b>2-step quiz</b><span>What brings you here</span></p></div>
+      <div class="stepx"><span class="ph" style="--a:2.0766"><img src="img/ready.webp" alt="" loading="eager" decoding="async"></span><p class="cap"><i>03</i><b>First session</b><span>Picked from the answers</span></p></div>
+      <div class="stepx"><span class="ph" style="--a:2.0742"><img src="img/paywall-a.webp" alt="" loading="lazy" decoding="async"></span><p class="cap"><i>04</i><b>Plus offer</b><span>Previews locked sessions</span></p></div>
+      <div class="stepx"><span class="ph" style="--a:2.0742"><img src="img/s3.webp" alt="" loading="lazy" decoding="async"></span><p class="cap"><i>05</i><b>Guided session</b><span>Builds on past answers</span></p></div>
+      <div class="stepx"><span class="ph" style="--a:2.0766"><img src="img/summary.webp" alt="" loading="eager" decoding="async"></span><p class="cap"><i>06</i><b>Summary</b><span>Saved to the journal</span></p></div>
+      <p class="loop">Next session is suggested from the summary ↩</p>
+    </div></div>
+    <div class="wrap"><div class="fline"><b id="fline"></b></div></div>
+  </div></div>
+</section>
+
+<style>
+.onb .thr{margin-bottom:20px;transition:opacity .4s}
+</style>
+<section class="band s onb" id="onboarding">
+  <div class="wrap">
+    <div class="hd rv"><div><p class="kick">Onboarding</p><h2>Every answer shapes the first session</h2></div><p>Two quick questions, no account wall. The header thread loosens with each step, so progress is felt before it is explained</p></div>
+    <div class="row4 rv" id="onbRow">
+      <div style="--i:0"><svg class="thr" data-u="0" data-to="0"></svg><span class="ph" style="--a:2.0766"><img src="img/welcome.webp" alt="" loading="eager" decoding="async"></span><p class="cap"><b>Promise up front</b><span>No streaks, no pressure</span></p></div>
+      <div style="--i:1"><svg class="thr" data-u="0" data-to=".22"></svg><span class="ph" style="--a:2.0742"><img src="img/q1.webp" alt="" loading="lazy" decoding="async"></span><p class="cap"><b>Reason</b><span>Sets the first session</span></p></div>
+      <div style="--i:2"><svg class="thr" data-u="0" data-to=".42"></svg><span class="ph" style="--a:2.0692"><img src="img/q2.webp" alt="" loading="lazy" decoding="async"></span><p class="cap"><b>Rhythm</b><span>No reminders unless asked</span></p></div>
+      <div style="--i:3"><svg class="thr" data-u="0" data-to=".62"></svg><span class="ph" style="--a:2.0766"><img src="img/ready.webp" alt="" loading="eager" decoding="async"></span><p class="cap"><b>First session</b><span>Shown before the paywall</span></p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.pin{height:480vh;position:relative}
+.pin .stick{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.scene{display:grid;grid-template-columns:692fr 488fr;gap:20px;align-items:center}
+.side h2{max-width:11.8em}.side p.lead{max-width:488px;margin-top:14px}
+.side .bigthr{margin:36px 0 26px}
+.stages{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.stg{border-top:2px solid var(--line);padding-top:14px;cursor:pointer;transition:border-color .3s,opacity .3s;opacity:.55}.stg.on{border-color:var(--ink);opacity:1}
+.stg b{display:block;font:600 15px/1.4 var(--font)}.stg span{font-size:13px;color:var(--text2)}
+.side .note{font-size:14px;line-height:1.5;color:var(--text2);max-width:488px;margin:28px 0 0}
+.gph{position:relative;width:var(--gw,340px);margin:0 auto}
+.gph .ph+.ph{position:absolute;inset:0}.gph .ph{opacity:0;transition:opacity .4s}.gph .ph.on{opacity:1}
+@media (max-width:900px){.pin{height:auto}.pin .stick{position:static;height:auto;display:block;padding:56px 0;overflow:visible}.scene{grid-template-columns:1fr;gap:36px}.stages{grid-template-columns:repeat(5,120px);overflow-x:auto}.gph{width:240px}}
+</style>
+<section class="pin" id="session">
+  <div class="stick"><div class="wrap" style="width:100%"><div id="sFit"><div class="scene">
+    <div class="side">
+      <p class="kick">Guided session</p><h2>The thread untangles with every answer</h2><p class="lead">No progress bars or streaks. Each answered question removes a loop, and the summary ends on a straight line</p>
+      <div class="bigthr"><svg class="thr" id="sThr" data-u="0" data-w="2.4"></svg></div>
+      <div class="stages" id="stages">
+        <div class="stg on" data-click><b>Start</b><span>6 questions ahead</span></div><div class="stg" data-click><b>Question 2</b><span>First loop resolved</span></div><div class="stg" data-click><b>Question 3</b><span>Halfway there</span></div><div class="stg" data-click><b>Question 5</b><span>One loop left</span></div><div class="stg" data-click><b>Summary</b><span>Clear</span></div>
+      </div>
+      <p class="note">Answers carry over: the last answer becomes tappable chips in the next question, and the summary is saved to the journal in one tap</p>
+    </div>
+    <div class="gph" id="gph"><span class="ph on" style="--a:2.0742"><img src="img/today.webp" alt="" loading="lazy" decoding="async"></span><span class="ph" style="--a:2.0742"><img src="img/s2.webp" alt="" loading="lazy" decoding="async"></span><span class="ph" style="--a:2.0742"><img src="img/s3.webp" alt="" loading="lazy" decoding="async"></span><span class="ph" style="--a:2.0742"><img src="img/s5.webp" alt="" loading="lazy" decoding="async"></span><span class="ph" style="--a:2.0766"><img src="img/summary.webp" alt="" loading="eager" decoding="async"></span></div>
+  </div></div></div></div>
+</section>
+
+<style>
+.plat{display:grid;grid-template-columns:488fr 590fr;column-gap:122px;align-items:center}
+.plat .pair{display:grid;grid-template-columns:repeat(2,minmax(0,var(--tw,262px)));justify-content:center;gap:calc(var(--tw,262px)*.24);align-items:end}
+.plat .pair small{display:block;font:500 13px/1 var(--font);color:var(--text3);margin-bottom:14px}
+.plat .note{font-size:15px;color:var(--text2);margin:28px 0 0;padding-top:20px;border-top:1px solid var(--line)}
+@media (min-width:901px){:root{--tw:clamp(160px,calc((100vh - 340px)*.42),262px);--gw:clamp(200px,calc((100vh - 150px)*.44),340px)}}
+@media (max-width:900px){.plat{grid-template-columns:1fr;row-gap:36px}.plat .pair{gap:24px}}
+</style>
+<section class="band s" id="platforms">
+  <div class="wrap"><div class="plat">
+    <div class="side rv"><p class="kick">iOS and Android</p><h2>One design system, native on both platforms</h2><p class="lead">Shared tokens and components, with navigation, chips and fields native to iOS and Material 3</p><p class="note">Tab bar on iOS, navigation bar with an active indicator on Android</p></div>
+    <div class="pair rv" style="--d:.1s"><div><small>iOS</small><span class="ph" style="--a:2.0742"><img src="img/today.webp" alt="" loading="lazy" decoding="async"></span></div><div><small>Android</small><span class="ph" style="--a:2.1647"><img src="img/android.webp" alt="" loading="lazy" decoding="async"></span></div></div>
+  </div></div>
+</section>
+
+<section class="band" id="screens">
+  <div class="wrap">
+    <div class="hd rv"><div><p class="kick">Core screens</p><h2>Writing and guided sessions in one place</h2></div><p>Today suggests the next session, the journal keeps notes and sessions together</p></div>
+    <div class="row4 rv" id="drift">
+      <div style="--i:0"><div class="dr" data-s="-.06"><span class="ph" style="--a:2.0742"><img src="img/today.webp" alt="" loading="lazy" decoding="async"></span><p class="cap"><b>Today</b><span>Next session and quick note</span></p></div></div>
+      <div style="--i:1;margin-top:48px"><div class="dr" data-s=".05"><span class="ph" style="--a:2.0692"><img src="img/journal.webp" alt="" loading="lazy" decoding="async"></span><p class="cap"><b>Journal</b><span>Notes and sessions in one feed</span></p></div></div>
+      <div style="--i:2;margin-top:14px"><div class="dr" data-s="-.03"><span class="ph" style="--a:2.0692"><img src="img/areas.webp" alt="" loading="lazy" decoding="async"></span><p class="cap"><b>Life areas</b><span>Weakest area links to a session</span></p></div></div>
+      <div style="--i:3;margin-top:68px"><div class="dr" data-s=".07"><span class="ph" style="--a:2.0692"><img src="img/library.webp" alt="" loading="lazy" decoding="async"></span><p class="cap"><b>Library</b><span>Free and Plus sessions</span></p></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.dark{background:#1c2629;color:#f9faf8}.dark .kick{color:#8fc2bc}.dark .hd>p{color:#a9b4b6}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.var{background:#243033;border-radius:28px;padding:40px;display:grid;grid-template-columns:minmax(0,var(--vw,220px)) 1fr;gap:40px;align-items:center}
+.var .ph{transform:rotate(-3deg) translateY(18px);transition:transform 1s var(--ease) .2s}.var.in .ph{transform:none}
+.var em{font:600 12px/1 var(--font);font-style:normal;background:#8fc2bc;color:#1c2629;padding:7px 10px;border-radius:99px}
+.var h3{font-size:32px;line-height:1.1;margin:18px 0 12px}.var p{margin:0;font-size:15px;line-height:1.53;color:#a9b4b6}
+.entry{background:#243033;border-radius:28px;padding:40px;margin-top:20px;display:grid;grid-template-columns:590fr 448fr;column-gap:122px;align-items:center}
+.entry h3{font-size:28px;margin:0}.entry p{margin:0;font-size:15px;line-height:1.53;color:#a9b4b6}
+@media (min-width:901px){:root{--vw:clamp(140px,calc((100vh - 470px)*.44),220px)}}
+@media (max-width:900px){.ab{grid-template-columns:1fr}.var{padding:24px;gap:20px;grid-template-columns:42% 1fr}.var h3{font-size:24px}.entry{grid-template-columns:1fr;row-gap:12px;padding:24px}}
+@media (prefers-reduced-motion:reduce){.var .ph{transform:none}}
+</style>
+<section class="band dark" id="money">
+  <div class="wrap">
+    <div class="hd rv"><div><p class="kick">Monetization</p><h2>Two paywalls built for an A/B test</h2></div><p>Variant A sells the sessions picked for the user, variant B lets them choose the trial length</p></div>
+    <div class="ab">
+      <div class="var rv"><span class="ph" style="--a:2.0742"><img src="img/paywall-a.webp" alt="" loading="lazy" decoding="async"></span><div><em>Variant A</em><h3>Personalized preview</h3><p>Hypothesis: real content sells better than a feature list</p></div></div>
+      <div class="var rv" style="--d:.12s"><span class="ph" style="--a:2.0692"><img src="img/paywall-b.webp" alt="" loading="lazy" decoding="async"></span><div><em>Variant B</em><h3>Design your trial</h3><p>Hypothesis: a longer paid trial converts better</p></div></div>
+    </div>
+    <div class="entry rv"><h3>Entry point: library upsell</h3><p>Locked sessions sit next to the free ones, so the offer appears where people already browse and never interrupts a session</p></div>
+  </div>
+</section>
+
+<style>
+.ds{display:grid;grid-template-columns:692fr 488fr;gap:20px}
+.ds .card{background:var(--surf);border-radius:28px;padding:36px}
+.ds .t{font:600 12px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--text3);margin:0 0 22px}
+.sws{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 14px}
+.sws i{display:block;height:64px;border-radius:14px;border:1px solid var(--line);margin-bottom:10px;transform:scale(.6);opacity:0;transition:.5s var(--ease) calc(var(--i)*.07s)}.ds.in .sws i{transform:none;opacity:1}
+.sws i{transition:transform .5s var(--ease) calc(var(--i)*.07s),opacity .5s calc(var(--i)*.07s),box-shadow .4s}.sws div{cursor:pointer}.sws b{transition:color .3s}
+.ds.in .sws div.on i,.ds.in .sws div:hover i{transform:translateY(-5px);box-shadow:0 0 0 2px #f9faf8,0 0 0 4px #2f6b66,0 14px 22px -12px rgba(28,38,41,.45);transition-delay:0s}.sws div.on b,.sws div:hover b{color:#2f6b66}
+.sws b{display:block;font:500 14px/1.4 var(--font)}.sws small{font-size:13px;color:var(--text3)}
+.spec{margin-bottom:18px}.spec small{display:block;font-size:13px;color:var(--text3);margin-top:2px}
+.ds .card.img{padding:0;overflow:hidden}.ds .card.img img{width:100%;height:auto}
+.st5{margin-bottom:26px}.st5 svg.thr{height:44px;width:100%}.st5 path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s cubic-bezier(.5,0,.2,1) calc(var(--i)*.35s)}.ds.in .st5 path{stroke-dashoffset:0}
+.st5 div{display:flex;justify-content:space-between;font-size:13px;margin-top:8px}.st5 div b{font-weight:500}.st5 div span{color:var(--text3)}
+.ds .tn{font-size:15px;line-height:1.53;color:var(--text2);margin:8px 0 0}
+@media (max-width:900px){.ds{grid-template-columns:1fr;gap:12px}.ds .card{padding:22px}.sws{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){.sws i{transform:none;opacity:1}.st5 path{stroke-dashoffset:0}}
+</style>
+<section class="band" id="system">
+  <div class="wrap">
+    <div class="hd rv"><div><p class="kick">Design system</p><h2>Tokens and components ready for handoff</h2></div><p>Color, radius and spacing variables, text styles and components with variants, from buttons to the thread</p></div>
+    <div class="ds rv" style="margin-bottom:20px">
+      <div class="card"><p class="t">Color</p><div class="sws" id="sws"></div></div>
+      <div class="card"><p class="t">Type</p>
+        <div class="spec"><span style="font:400 34px/1.1 var(--serif)">Untangle what’s on your mind</span><small>Display, Newsreader 32</small></div>
+        <div class="spec"><span style="font:italic 400 22px/1.2 var(--serif)">What can you let go of for now?</span><small>Question, Newsreader Italic 22</small></div>
+        <div class="spec"><span style="font:600 17px/1.4 var(--font)">Too many thoughts at once</span><small>Body Strong, Instrument Sans 16</small></div>
+        <div class="spec" style="margin:0"><span style="font:400 14px/1.4 var(--font)">Clear the noise and find the thread</span><small>Small, Instrument Sans 14</small></div></div>
+    </div>
+    <div class="ds rv">
+      <div class="card img"><img src="img/components.webp" alt="Components: thread, button, segmented control, option card, plan card, hint, chips, badges, toggle, tab bar" loading="lazy"></div>
+      <div class="card"><p class="t">Thread, 5 progress states</p><div id="st5"></div><p class="tn">One component drives onboarding, sessions, the paywall and the header of this page</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.more{background:var(--surf);padding:120px 0 0;position:relative}
+.more .kick{margin-bottom:48px}
+.proj{display:grid;grid-template-columns:407fr 508fr 1fr auto;align-items:center;padding:31px 0;border-top:1px solid var(--line)}
+.proj h3{font-size:34px;margin:0;transition:transform .35s var(--ease)}
+.proj p{margin:0;font-size:15px;line-height:1.5;color:var(--text2);max-width:488px}.proj .ar{font-size:22px;transition:transform .35s var(--ease)}
+.proj:hover h3{transform:translateX(14px)}.proj:hover .ar{transform:translateX(6px);color:var(--accent)}
+.proj img{display:none}
+.pcover{position:fixed;left:0;top:0;width:240px;height:180px;border-radius:14px;object-fit:cover;pointer-events:none;opacity:0;transform:translate(-999px,-999px);transition:opacity .25s;z-index:60;box-shadow:0 30px 60px -24px rgba(28,38,41,.45)}
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:100px;padding:28px 0;font-size:15px}.foot nav{display:flex;gap:28px;color:var(--text2)}
+@media (max-width:900px){.more{padding-top:56px}.more .kick{margin-bottom:24px}.proj{grid-template-columns:64px 1fr auto;gap:4px 14px;padding:18px 0}.proj img{display:block;width:64px;height:48px;border-radius:8px;object-fit:cover;grid-row:1/3}.proj h3{font-size:23px;grid-column:2}.proj p{grid-column:2;font-size:13px}.proj .ar{grid-row:1/3;grid-column:3}.proj i{display:none}.pcover{display:none}.foot{margin-top:48px;flex-direction:column;gap:18px;align-items:flex-start}.foot nav{gap:18px;flex-wrap:wrap}}
+</style>
+<section class="more" id="more">
+  <div class="wrap">
+    <p class="kick">More projects</p>
+    <div id="projects"></div>
+    <div class="foot"><img src="../../img/logo.svg" alt="Yevhen Aleksandrov" width="184" height="24"><nav><a class="ul" href="mailto:aleksandrovyevhen@gmail.com">Email me</a><a class="ul" href="https://t.me/artaleksandrov">Chat on Telegram</a><a class="ul" href="https://www.linkedin.com/in/yevhen-aleksandrov-52471526b/">LinkedIn</a></nav></div>
+  </div>
+  <img class="pcover" id="pcover" alt="">
+</section>
+
+<script src="../../js/base.js"></script>
+<script src="thread.js"></script>
+<script>
+const SW=[['bg/canvas','#F1F2F0'],['bg/surface','#F9FAF8'],['text/primary','#1C2629'],['text/secondary','#5A6569'],['text/tertiary','#8A9497'],['accent/teal','#2F6B66'],['accent/teal-soft','#DCE8E5'],['border/default','#DDE1DE']];
+const ST5=[['Progress 0','Start'],['Progress 25','First loop resolved'],['Progress 50','Halfway there'],['Progress 75','One loop left'],['Progress 100','Clear']];
+const PROJECTS=[['duskmap','Duskmap','My own Android product: a companion app for GTA 6 with a map, a progress tracker and a guide','duskmap'],
+ ['fadeback','Fadeback','A redesign of an AI photo restoration app that shows the result before asking for anything','fadeback'],
+ ['vibe-hire','Vibe Hire','An iOS job-search app that matches people by soft skills and explains why each job fits','vibe-hire'],
+ ['sprintly','Sprintly','An iOS planner for personal and shared tasks, from daily planning to team rooms','sprintly'],
+ ['23-merch','23 Merch','An e-commerce site for a corporate merch studio: desktop and mobile, hero animations and AI product visuals','23-merch'],
+ ['vehicle-dashboard','Vehicle Dashboard','A real-time telemetry dashboard for a self-driving car, built for an investor presentation','dashboard']];
+const READY=new Set(['duskmap','fadeback','unknot','vibe-hire','sprintly','23-merch','vehicle-dashboard']); // ids of case pages that are already transferred
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const onView=(el,fn,opt={threshold:.3})=>{const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fn(e.target);o.unobserve(e.target)}}),opt);o.observe(el)};
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+
+$('#sws').innerHTML=SW.map(([n,h],i)=>`<div><i style="background:${h};--i:${i}"></i><b>${n}</b><small>${h}</small></div>`).join('');
+$('#st5').innerHTML=ST5.map(([a,b],i)=>`<div class="st5" style="--i:${i}"><svg class="thr" data-u="${i/4}" preserveAspectRatio="xMinYMax meet"></svg><div><b>${a}</b><span>${b}</span></div></div>`).join('');
+$('#projects').innerHTML=PROJECTS.map(([id,t,d,c])=>{const ok=READY.has(id);return `<a class="proj" href="${ok?`../${id}/index.html`:'#more'}" ${ok?'':`data-soon="${t} case is being moved to this site"`} data-cover="../../img/covers/${c}.webp"><img src="../../img/covers/${c}.webp" alt="" loading="lazy"><h3>${t}</h3><p>${d}</p><i></i><span class="ar">→</span></a>`}).join('');
+initThreads();
+// threads that draw themselves need a normalised path length
+$$('.hero .big path, .st5 path').forEach(p=>p.setAttribute('pathLength',1));
+
+// Scroll: the small thread in the top bar straightens with the page, the scenes follow their own progress
+const pg=$('#pgThr');let ticking=false;
+function onScroll(){ticking=false;const max=document.documentElement.scrollHeight-innerHeight;pg._set(max>0?clamp(scrollY/max):0);flow();session();drift()}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+
+// Design system: colours light up one after another
+{const sw=$$('#sws div');let n=-1;new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting&&!reduce){o.disconnect();setTimeout(()=>setInterval(()=>{n=(n+1)%sw.length;sw.forEach((d,j)=>d.classList.toggle('on',j===n))},1100),900)}}),{threshold:.5}).observe($('#sws'))}
+
+// progress of a pinned section, 0..1
+const prog=el=>{const r=el.getBoundingClientRect(),t=r.height-innerHeight;return t>0?clamp(-r.top/t):0};
+// a pinned block shrinks as a whole when the window is too low for it
+function fit(el){if(innerWidth<=900){el.style.zoom='';return}const avail=innerHeight-Math.max(72,innerHeight*.17);el.style.zoom=1;let z=Math.min(1,avail/el.scrollHeight);el.style.zoom=z;for(let k=0;k<3&&z<1;k++){z=Math.min(1,z*avail/el.getBoundingClientRect().height);el.style.zoom=z}}
+
+// User flow: vertical scroll moves the track sideways, the line below fills
+const flowSec=$('#flow'),track=$('#track'),fline=$('#fline');
+function flow(){if(innerWidth<=900){track.style.transform='';return}const p=prog(flowSec);const z=+$('#flowFit').style.zoom||1;const over=Math.max(0,track.scrollWidth-innerWidth/z);track.style.transform=`translateX(${-over*p}px)`;fline.style.width=(10+90*p)+'%'}
+
+// Onboarding: each small thread loosens to its own state when the row appears
+onView($('#onbRow'),()=>$$('#onbRow svg.thr').forEach((s,i)=>{const to=+s.dataset.to;if(reduce){s._set(to);return}const t0=performance.now()+i*150;const step=now=>{const k=clamp((now-t0)/1100),e=1-Math.pow(1-k,3);s._set(to*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.3});
+
+// Guided session: pinned, the thread loses a loop per stage, the phone shows that stage
+const sSec=$('#session'),sThr=$('#sThr'),stg=$$('#stages .stg'),gph=$$('#gph .ph');let sNow=0,sU=0,sTarget=0,sRun=false;
+function sAnim(){sU+=(sTarget-sU)*.12;sThr._set(sU);if(Math.abs(sTarget-sU)>.002)requestAnimationFrame(sAnim);else{sU=sTarget;sThr._set(sU);sRun=false}}
+function setStage(i){if(i===sNow)return;sNow=i;stg.forEach((s,j)=>s.classList.toggle('on',j===i));gph.forEach((p,j)=>p.classList.toggle('on',j===i));sTarget=i/4;if(reduce){sThr._set(sTarget);return}if(!sRun){sRun=true;requestAnimationFrame(sAnim)}}
+function session(){if(innerWidth<=900)return;setStage(Math.min(4,Math.floor(prog(sSec)*5)))}
+stg.forEach((s,i)=>s.addEventListener('click',()=>{if(innerWidth<=900){setStage(i);return}const r=sSec.getBoundingClientRect();scrollTo({top:scrollY+r.top+(r.height-innerHeight)*(i+.5)/5,behavior:'smooth'})}));
+
+// Hero and core screens: phones drift at slightly different speeds
+const drs=$$('#drift .dr'),hps=$$('#heroPh>div');
+function drift(){if(reduce||innerWidth<=900)return;const r=$('#drift').getBoundingClientRect();const c=r.top+r.height/2-innerHeight/2;drs.forEach(d=>d.style.transform=`translateY(${c*d.dataset.s}px)`);if(scrollY<innerHeight*1.5)hps.forEach(d=>d.style.translate=`0 ${scrollY*d.dataset.s}px`)}
+
+// the track starts on the same grid line as the heading, also when the block is zoomed
+const alignTrack=()=>{if(innerWidth<=900){track.style.paddingLeft='';return}const z=+$('#flowFit').style.zoom||1,h=$('#flow .hd').getBoundingClientRect();track.style.paddingLeft=h.left/z+'px'};
+const fitAll=()=>{fit($('#flowFit'));alignTrack();fit($('#sFit'));onScroll()};
+addEventListener('resize',fitAll);addEventListener('load',fitAll);document.fonts?.ready.then(fitAll);
+
+// More projects: the cover trails the cursor a little and then settles
+{const cov=$('#pcover');let tx=0,ty=0,cx=0,cy=0,run=false,seen=false;
+ const tick=()=>{cx+=(tx-cx)*.16;cy+=(ty-cy)*.16;cov.style.transform=`translate(${cx}px,${cy}px)`;if(run||Math.abs(tx-cx)+Math.abs(ty-cy)>.5)requestAnimationFrame(tick);else seen=false};
+ const aim=e=>{tx=e.clientX-120;ty=e.clientY-112;if(reduce){cx=tx;cy=ty}};
+ $$('.proj').forEach(a=>{a.addEventListener('mouseenter',e=>{aim(e);if(!seen){cx=tx;cy=ty+14;seen=true;requestAnimationFrame(tick)}run=true;cov.src=a.dataset.cover;cov.style.opacity=1});a.addEventListener('mouseleave',()=>{run=false;cov.style.opacity=0});a.addEventListener('mousemove',aim)})}
+
+// base.js ran before the lists above were built, so observe the new .rv blocks too
+{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.rv:not(.in)').forEach(n=>io.observe(n))}
+onScroll();
+</script>
+</body>
+</html>

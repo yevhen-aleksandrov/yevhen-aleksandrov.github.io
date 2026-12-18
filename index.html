@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yevhen Aleksandrov, mobile product designer</title>
+<meta name="description" content="Portfolio of Yevhen Aleksandrov, a mobile product designer. Case studies for iOS and Android apps, web platforms and dashboards.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a href="#top" aria-label="Yevhen Aleksandrov, home"><img src="img/logo.svg" alt="Yevhen Aleksandrov" width="184" height="24"></a>
+    <nav class="sections">
+      <a href="#cases" class="on">Cases<sup id="caseCount">01</sup></a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <nav class="contacts">
+      <a class="ul" href="mailto:aleksandrovyevhen@gmail.com">Email me</a>
+      <a class="ul" href="https://t.me/artaleksandrov">Chat on Telegram</a>
+      <a class="ul" href="https://www.linkedin.com/in/yevhen-aleksandrov-52471526b/">LinkedIn</a>
+    </nav>
+    <a class="menu" href="#contact">Contact</a>
+  </div>
+</header>
+
+<style>
+.menu{align-items:center;padding:9px 14px;border-radius:99px;background:var(--soft);font:500 14px/1 "Rethink Sans"}
+.hero{padding:72px 0 96px}
+.hero .row{display:grid;grid-template-columns:7fr 5fr;gap:20px;align-items:start}
+.status{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 12px;border-radius:99px;background:var(--soft);font:500 14px/1 "Rethink Sans"}
+.status i{width:8px;height:8px;border-radius:50%;background:#1fa95a;box-shadow:0 0 0 0 rgba(31,169,90,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(31,169,90,0)}100%{box-shadow:0 0 0 0 rgba(31,169,90,0)}}
+.hero h1{font-size:clamp(42px,5.3vw,76px);line-height:1;margin:28px 0;max-width:11.5em}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}.hero h1 .ln>span{display:inline-block;transform:translateY(105%);animation:rise .9s var(--ease) forwards;animation-delay:calc(var(--i)*.09s + .1s)}
+@keyframes rise{to{transform:none}}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{font-size:20px;letter-spacing:-.005em;max-width:30em;margin:0 0 32px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:18px 26px;border-radius:99px;font:500 16px/1 "Rethink Sans";border:1px solid var(--ink);transition:transform .25s var(--ease),background .25s,color .25s}
+.btn.dark{background:var(--ink);color:#fff}.btn:hover{transform:translateY(-2px)}.btn.dark:hover{background:var(--accent);border-color:var(--accent)}
+.photo{border-radius:20px;overflow:hidden;aspect-ratio:1/1.12;background:var(--soft);opacity:0;transform:translateY(20px);animation:photoIn .9s var(--ease) .25s forwards}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+@media (prefers-reduced-motion:reduce){.hero h1 .ln>span{transform:none}.photo{opacity:1;transform:none}}
+@keyframes photoIn{to{opacity:1;transform:none}}
+.about{display:grid;grid-template-columns:7fr 5fr;gap:20px;border-top:1px solid var(--line);margin-top:64px;padding-top:32px}
+.about p{margin:0;line-height:1.55;max-width:34em}.about p+p{color:var(--text2)}
+@media (max-width:900px){.hero{padding:32px 0 56px}.hero .row,.about{grid-template-columns:1fr}.hero h1{margin:20px 0 18px}.hero .lead{font-size:17px;margin-bottom:22px}.btn{flex:1;justify-content:center;padding:16px 10px;font-size:15px}.photo{margin-top:8px;aspect-ratio:1/1.1}.about{margin-top:24px;padding-top:24px;gap:14px}.about p{font-size:16px}}
+</style>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="row">
+      <div>
+        <span class="status"><i></i>Open to full-time remote roles</span>
+        <h1>
+          <span class="ln" style="--i:0"><span><em>Mobile product</em></span></span>
+          <span class="ln" style="--i:1"><span><em>design</em>, from user</span></span>
+          <span class="ln" style="--i:2"><span>flows to developer</span></span>
+          <span class="ln" style="--i:3"><span>handoff</span></span>
+        </h1>
+        <p class="lead">I’m Yevhen, a mobile UI/UX designer with 6+ years in product design and 2.5+ years focused on iOS and Android apps.</p>
+        <div class="actions"><a class="btn dark" href="#cases">See the cases <span>↓</span></a><a class="btn" href="mailto:aleksandrovyevhen@gmail.com">Email me</a></div>
+      </div>
+      <div class="photo"><img src="img/photo.webp" alt="Portrait of Yevhen Aleksandrov" width="896" height="1060"></div>
+    </div>
+    <div class="about rv">
+      <p>I’ve designed 30+ mobile apps from scratch and completed 100+ onboarding, paywall and redesign tasks for subscription products. I build design systems on Figma variables, prepare clean developer handoff and own the work from user flows to final UI.</p>
+      <p>Based in Bucharest, originally from Kharkiv. Open to full-time remote roles in product teams.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.ribbon{background:var(--ink);color:#fff;overflow:hidden;padding:22px 0;white-space:nowrap}
+.ribbon .track{display:inline-flex;gap:40px;align-items:center;animation:slide 80s linear infinite;font:500 18px/1 "Rethink Sans";padding-right:40px}
+.ribbon:hover .track{animation-play-state:paused}
+.ribbon i{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (max-width:900px){.ribbon{padding:16px 0}.ribbon .track{font-size:15px;gap:24px}}
+</style>
+<div class="ribbon" aria-hidden="true"><div class="track" id="ribbon"></div></div>
+
+<style>
+.cases{padding:120px 0}
+.head{display:grid;grid-template-columns:7fr 5fr;gap:20px;align-items:end;margin-bottom:56px}
+.head h2{font-size:clamp(32px,4vw,56px);line-height:1.04;max-width:11em}
+.head p{margin:0;color:var(--text2);line-height:1.55}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:56px 20px}
+.case{display:block}.case.big{grid-column:1/-1}
+.cover{position:relative;border-radius:20px;overflow:hidden;background:var(--soft);aspect-ratio:467/350}
+.case.big .cover{aspect-ratio:966/460}
+.cover>img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.case:hover .cover>img,.case.live .cover>img{transform:scale(1.075)}
+.pv{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s}
+.case:hover .pv,.case.live .pv{opacity:1}
+.chip{position:absolute;right:16px;top:16px;display:inline-flex;align-items:center;gap:10px;padding:9px 14px;border-radius:99px;background:rgba(12,12,14,.78);color:#fff;font:500 13px/1 "Rethink Sans";backdrop-filter:blur(8px)}
+.chip .palm{width:24px;height:24px;margin:-5px 0 -5px -6px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#e0457a,#ee5a50)}
+.chip [data-count]{font-variant-numeric:tabular-nums}
+.chip .trk{width:64px;height:5px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden}.chip .trk b{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,#e0457a,#ffa75a)}
+.case:hover .chip .trk b,.case.live .chip .trk b{width:100%;transition:width 2.2s var(--ease)}
+.pv .wipe{position:absolute;inset:0;background-size:cover;background-position:center;filter:sepia(.9) contrast(.75) brightness(.85) blur(.6px);clip-path:inset(0 0 0 0)}
+.pv .wipe::after{content:"";position:absolute;top:0;bottom:0;left:0;width:2px;background:#fff;box-shadow:0 0 18px 4px rgba(124,108,255,.7)}
+.case:hover .pv .wipe,.case.live .pv .wipe{animation:restore 2.2s var(--ease) forwards}
+@keyframes restore{to{clip-path:inset(0 0 0 100%)}}
+.pv.solid{opacity:1;transition:none}
+.pv .mask{position:absolute;left:0;right:0;top:0;height:22.9%;background:#f2f3f0;opacity:0}
+.case:hover .pv .mask,.case.live .pv .mask{opacity:1;animation:unmask 2.2s cubic-bezier(.5,0,.2,1) forwards}
+@keyframes unmask{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}
+.case.still:hover .cover>img,.case.still.live .cover>img{transform:none}
+.pv .real{position:absolute;inset:0;background-size:cover;background-position:center;clip-path:circle(0 at var(--x,50%) var(--y,50%));transition:clip-path .5s var(--ease)}
+.case:hover .pv .real,.case.live .pv .real{clip-path:circle(150% at var(--x,50%) var(--y,50%));transition:clip-path 1.1s var(--ease)}
+.checks{display:flex;gap:6px}.checks i{width:16px;height:16px;border-radius:5px;border:1.5px solid rgba(255,255,255,.5);position:relative}
+.checks i::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);transition:transform .3s var(--ease)}
+.case:hover .checks i,.case.live .checks i{background:#3e6bf5;border-color:#3e6bf5;transition:.3s calc(var(--n)*.45s)}.case:hover .checks i::after,.case.live .checks i::after{transform:rotate(45deg) scale(1);transition-delay:calc(var(--n)*.45s)}
+.wheel{width:16px;height:16px;border-radius:50%;border:2px solid #ff6b1a;position:relative}.wheel::after{content:"";position:absolute;inset:3px;border-top:2px solid #ff6b1a;border-radius:50%}
+.case:hover .wheel,.case.live .wheel{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.meta{display:flex;align-items:center;gap:16px;margin-top:20px}
+.meta h3{font:500 28px/1.1 "Rethink Sans";letter-spacing:-.02em;margin:0;flex:1}.case.big .meta h3{font-size:40px}
+.meta small{font:500 14px/1 "Rethink Sans";color:var(--text2)}
+.go{width:40px;height:40px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;transition:.3s var(--ease);flex:none}
+.case:hover .go{background:var(--accent);border-color:var(--accent);color:#fff;transform:rotate(-45deg)}
+.case p{margin:12px 0 0;color:var(--text2);font-size:16px;max-width:36em}
+@media (max-width:900px){.cases{padding:72px 0}.head{grid-template-columns:1fr;margin-bottom:40px;gap:12px}.grid{grid-template-columns:1fr;gap:40px}.cover{border-radius:16px}.meta{margin-top:14px;flex-wrap:wrap;gap:8px 12px}.meta h3,.case.big .meta h3{font-size:26px;flex-basis:calc(100% - 52px)}.meta small{order:3;flex-basis:100%}.case p{font-size:15px}.go{border:0;width:auto;height:auto}}
+</style>
+<section class="cases" id="cases">
+  <div class="wrap">
+    <div class="head rv"><div><p class="kick">Cases</p><h2>Seven projects, each with its own character</h2></div><p>Selected mobile and web projects. Client work from my full-time roles is under NDA, so it isn’t shown here.</p></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+.journey{background:var(--soft);padding:120px 0}
+.job{display:grid;grid-template-columns:24% 26% 1fr;gap:20px;align-items:center;padding:32px 0;border-top:1px solid var(--line);position:relative}
+.job:first-child{border-top:0}
+.job img{height:var(--h,24px);width:auto}
+.job b{display:block;font:500 18px/1.3 "Rethink Sans"}.job span{display:block;font-size:14px;color:var(--text2);margin-top:6px}
+.job em{display:inline-block;margin-top:8px;font:500 12px/1 "Rethink Sans";font-style:normal;color:var(--accent);background:rgba(244,95,0,.12);padding:6px 10px;border-radius:99px}
+.job p{margin:0;font-size:16px;line-height:1.55}
+@media (max-width:900px){.journey{padding:72px 0}.job{grid-template-columns:1fr;gap:8px;padding:24px 0}.job p{font-size:15px}}
+</style>
+<section class="journey" id="journey">
+  <div class="wrap">
+    <div class="head rv"><div><p class="kick">Professional journey</p><h2>Five teams since 2019</h2></div><span></span></div>
+    <div id="jobs"></div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--dark);color:#fff;padding:130px 0 0}
+.contact h2{font-size:clamp(34px,4.6vw,64px);line-height:1.02;max-width:14em;margin:6px 0 56px}
+.link{display:grid;grid-template-columns:24% 1fr auto;gap:20px;align-items:center;padding:26px 0;border-top:1px solid rgba(255,255,255,.16)}
+.link small{font:500 15px/1 "Rethink Sans";color:var(--dsoft)}
+.link b{font:500 28px/1.1 "Rethink Sans";letter-spacing:-.015em;justify-self:start;position:relative}
+.link b::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s var(--ease)}
+.link:hover b::after{transform:scaleX(1)}.link svg{transition:transform .35s var(--ease)}.link:hover svg{transform:translate(4px,-4px)}
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.16);margin-top:80px;padding:28px 0;color:var(--dsoft);font-size:14px}
+@media (max-width:900px){.contact{padding-top:72px}.contact h2{margin-bottom:36px}.link{grid-template-columns:1fr auto;padding:20px 0;gap:4px 12px}.link small{grid-column:1;font-size:13px}.link b{grid-column:1;font-size:19px}.link svg{grid-row:1/3;grid-column:2}.foot{margin-top:48px}}
+</style>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="kick">Contact</p>
+    <h2 class="rv">Looking for a product team to design mobile apps with.</h2>
+    <div id="links"></div>
+    <div class="foot"><img src="img/logo-light.svg" alt="Yevhen Aleksandrov" width="184" height="24"><span>Bucharest, remote</span></div>
+  </div>
+</section>
+
+<script src="js/base.js"></script>
+<script>
+// Page content lives here so the lists stay easy to edit.
+const SKILLS=['User flows','Onboarding','Paywalls and A/B','Design systems','Figma variables','Developer handoff','Usability testing'];
+const CASES=[
+ {id:'duskmap',t:'Duskmap',m:'Android, own product',d:'My own Android product, a companion app for GTA 6, taken from idea to Google Play release: product thinking, IA and user flows, UI kit, handoff in Jetpack Compose and ASO.',p:'The tracker fills as you scroll',img:'duskmap-wide',big:true,pv:'tracker'},
+ {id:'fadeback',t:'Fadeback',m:'iOS, redesign',d:'A redesign of an AI photo restoration app that shows the result before asking for anything.',p:'A photo that restores',img:'fadeback',pv:'restore'},
+ {id:'unknot',t:'Unknot',m:'iOS, Android',d:'A reflection journal for iOS and Android with guided sessions and one native design system.',p:'A thread that untangles',img:'unknot',pv:'thread'},
+ {id:'vibe-hire',t:'Vibe Hire',m:'iOS',d:'An iOS job-search app that matches people by soft skills and explains why each job fits.',p:'A card that flips to your work style',img:'vibe-hire',pv:'fit'},
+ {id:'sprintly',t:'Sprintly',m:'iOS',d:'An iOS planner for personal and shared tasks, from daily planning to team rooms.',p:'A checklist that ticks itself',img:'sprintly',pv:'checks'},
+ {id:'23-merch',t:'23 Merch',m:'Web, live site',d:'An e-commerce site for a corporate merch studio: desktop and mobile, hero animations and AI product visuals.',p:'X-ray under the cursor',img:'23-merch',pv:'lens'},
+ {id:'vehicle-dashboard',t:'Autonomous Vehicle Dashboard',m:'Web, 2021',d:'A dashboard for visualizing real-time telemetry and sensor data in autonomous vehicles.',p:'Gauges that sweep up',img:'dashboard',pv:'speed'}];
+const JOBS=[
+ ['leadslab',18,'Mobile UI Designer','Jun 2026 – Dec 2026','Designed and redesigned subscription iOS and Android apps for one of the largest mobile publishers (2,500+ apps, NDA), many with 100K+ downloads: onboarding, paywalls with A/B variants, core flows and UI refreshes. Ran usability testing, built design systems on Figma variables and prepared developer handoff.',true],
+ ['grona',24,'UI/UX Designer & Team Lead','Dec 2024 – Mar 2026','Combined hands-on design with leading a small design team. Designed a wide range of iOS and Android apps from scratch, worked directly with clients and kept delivery quality consistent across projects.'],
+ ['istar',24,'UI/UX Designer','Sep 2023 – Nov 2024','Designed landing pages and e-commerce websites on a reusable Shopware sections catalogue. Created design systems and client presentations, using AI tools to speed up production.'],
+ ['nix',19,'UI/UX Designer','Mar 2021 – Aug 2023','Designed dashboards, mobile apps and internal tools for outsourced products, including a real-time telemetry dashboard for autonomous vehicles.'],
+ ['deni',23,'Web Designer','Oct 2019 – Mar 2021','Created marketing websites, landing pages and promotional materials across formats and platforms.']];
+const NAMES={leadslab:'leadslab',grona:'Grona.tech',istar:'IStar Design Studio',nix:'NIX Solutions',deni:'DeniGroup'};
+const LINKS=[['Email','aleksandrovyevhen@gmail.com','mailto:aleksandrovyevhen@gmail.com'],['Telegram','@artaleksandrov','https://t.me/artaleksandrov'],['LinkedIn','Yevhen Aleksandrov','https://www.linkedin.com/in/yevhen-aleksandrov-52471526b/']];
+const READY=new Set(['duskmap','fadeback','unknot','vibe-hire','sprintly','23-merch','vehicle-dashboard']); // ids of case pages that are already transferred
+
+const el=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
+document.getElementById('ribbon').innerHTML=[...SKILLS,...SKILLS,...SKILLS,...SKILLS].map(s=>`<span>${s}</span><i></i>`).join('');
+
+const PV={
+ tracker:()=>`<span class="chip"><span class="palm"><svg width="15" height="15" viewBox="0 0 17 17" fill="#fff"><path d="M2 14.8c1.2-1.2 3.33-1.73 6-1.73s4.8.53 6 1.73c.2.2.07.4-.2.4H2.2c-.27 0-.4-.2-.2-.4Z"/><path d="M6.33 13.73c.2-3.2.94-6.13 1.87-8.2l1.33.27c-.8 2-1.33 4.87-1.33 7.93H6.33Z"/><circle cx="8.93" cy="5.53" r=".93"/><path d="M9 5.07C6.67 3.33 3.6 3.87 2.13 8.27c-.06.33.34.53.54.26C4.4 6.93 6.53 6.13 9 6.13V5.07Z"/><path d="M9 5.07C7.73 2.93 6 2 4.27 1.93c-.34 0-.4.34-.14.47 2 1.33 3.2 2.4 4.14 3.6L9 5.07Z"/><path d="M9 5.07c.67-2.14 2.07-3.47 4.07-3.87.33-.07.46.27.2.47-1.8 1.4-3 2.6-3.67 4.2L9 5.07Z"/><path d="M9.07 4.93c2.66-1.33 5.06-.13 5.73 2.4.07.34-.27.47-.47.2-1.4-1-3.13-1.46-5-1.33l-.26-1.27Z"/><path d="M8.93 5.33c-2 .4-3.46 2.14-3.86 5.07-.07.33.33.47.46.13.87-1.73 1.94-3.2 3.67-4l-.27-1.2Z"/></svg></span><span class="trk"><b></b></span><span><span data-count="27,991">27</span> of 991 found</span></span>`,
+ restore:c=>`<span class="wipe" style="background-image:url(img/covers/${c.img}.webp)"></span>`,
+ thread:()=>`<span class="mask"></span>`,
+ fit:()=>`<span class="chip" style="background:#f2694b"><span><span data-count="38,91">38</span>% fit</span></span>`,
+ checks:()=>`<span class="chip"><span class="checks"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i></span>3 of 3 done</span>`,
+ lens:()=>`<span class="real" style="background-image:url(img/covers/23-merch-real.webp)"></span>`,
+ speed:()=>`<span class="chip"><span class="wheel"></span><span><span data-count="0,80">0</span> kph</span></span>`};
+const SOLID=new Set(['thread','lens']);
+const grid=document.getElementById('grid');
+CASES.forEach((c,i)=>{
+  const ready=READY.has(c.id);
+  const a=el(`<a class="case rv${c.big?' big':''}${c.pv==='thread'?' still':''}" style="--d:${(i%2)*.08}s" href="${ready?`cases/${c.id}/index.html`:'#cases'}" ${ready?'':`data-soon="${c.t} case is being moved to this site"`}>
+    <div class="cover"><img src="img/covers/${c.img}.webp" alt="${c.t} cover" loading="${i<3?'eager':'lazy'}"><span class="pv${SOLID.has(c.pv)?' solid':''}">${PV[c.pv](c)}</span></div>
+    <div class="meta"><h3>${c.t}</h3><small>${c.m}</small><span class="go">→</span></div><p>${c.d}</p></a>`);
+  grid.appendChild(a);
+  const run=()=>{a.querySelectorAll('[data-count]').forEach(n=>{const [f,t]=n.dataset.count.split(',').map(Number);const t0=performance.now();cancelAnimationFrame(n._r);const step=now=>{const k=Math.max(0,Math.min(1,(now-t0)/2000)),e=1-Math.pow(1-k,3);n.textContent=Math.round(f+(t-f)*e);if(k<1)n._r=requestAnimationFrame(step)};n._r=requestAnimationFrame(step)})};
+  a.addEventListener('mouseenter',run);a._run=run;
+  // 23 Merch: the photo grows out of the point where the cursor enters or leaves the card
+  const real=a.querySelector('.real');if(real){const at=e=>{const r=real.getBoundingClientRect();real.style.setProperty('--x',((e.clientX-r.left)/r.width*100)+'%');real.style.setProperty('--y',((e.clientY-r.top)/r.height*100)+'%')};a.addEventListener('mouseenter',at);a.addEventListener('mouseleave',at)}
+});
+// Touch screens have no hover: play the preview when a card sits in the middle of the screen.
+if(matchMedia('(hover:none)').matches){const mo=new IntersectionObserver(es=>es.forEach(e=>{const on=e.isIntersecting;if(on&&!e.target.classList.contains('live'))e.target._run();e.target.classList.toggle('live',on)}),{rootMargin:'-40% 0px -40% 0px'});document.querySelectorAll('.case').forEach(c=>mo.observe(c))}
+
+document.getElementById('jobs').innerHTML=JOBS.map(([k,h,r,d,t,latest])=>`<div class="job rv"><div><img src="img/logos/${k}.png" alt="${NAMES[k]}" style="--h:${h}px"></div><div><b>${r}</b><span>${d}</span>${latest?'<em>Latest</em>':''}</div><p>${t}</p></div>`).join('');
+document.getElementById('links').innerHTML=LINKS.map(([a,b,h])=>`<a class="link" href="${h}"><small>${a}</small><b>${b}</b><svg width="22" height="22" viewBox="0 0 18 18" fill="none"><path d="M4.5 13.5L13.5 4.5M6 4.5H13.5V12" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join('');
+// elements added after base.js ran still need the reveal observer
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rv:not(.in)').forEach(n=>io2.observe(n));
+// case counter in the bar ticks from 01 to 07 once
+{const n=document.getElementById('caseCount');let i=1;const t=setInterval(()=>{n.textContent='0'+(++i);if(i>=CASES.length)clearInterval(t)},140)}
+</script>
+</body>
+</html>

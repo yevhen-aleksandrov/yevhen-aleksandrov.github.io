@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sprintly case study, Yevhen Aleksandrov</title>
+<meta name="description" content="Sprintly case study by Yevhen Aleksandrov, mobile product designer.">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/base.css">
+<style>
+/* Sprintly theme: cool light grey, deep navy text, one blue accent. Plus Jakarta Sans everywhere. */
+:root{--font:"Plus Jakarta Sans",system-ui,sans-serif;--bg:#f3f5fa;--surf:#fff;--ink:#0e1525;--text2:#667085;--mut:#a1aabb;--line:#e3e7f0;--accent:#3e6bf5;--soft:#e7edff;--cur:#3e6bf5;--cur-big:rgba(62,107,245,.16)}
+body{font-family:var(--font);background:var(--bg);color:var(--ink)}
+h1,h2,h3{font-weight:700;letter-spacing:-.025em}
+.band{padding:120px 0;position:relative}.band.w{background:#fff}.band.s{background:var(--soft)}
+.hd{display:grid;grid-template-columns:590fr 488fr;column-gap:122px;align-items:end;margin-bottom:72px}
+.kick{font:700 13px/1.3 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 22px}
+.hd h2,.intro h2,.side h2{font-size:46px;line-height:1.13}
+.hd>p,.side p.lead{margin:0;font-size:18px;line-height:1.55;color:var(--text2)}
+.ph{display:block;aspect-ratio:1/var(--a,2.075);position:relative}
+.ph img{position:absolute;left:-22%;top:-2.9%;width:144%;max-width:none;height:auto;pointer-events:none}
+.row4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:start}.row4 .ph{width:min(var(--pw,250px),100%)}
+.row4>div{opacity:0;transform:translateY(50px);transition:opacity .7s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i)*.12s)}.row4.in>div{opacity:1;transform:none}
+.ck{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);flex:none}
+.ck svg{display:block;width:44%;height:auto;aspect-ratio:12/9;stroke:#fff;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+@media (min-width:901px){:root{--pw:clamp(150px,calc((100vh - 470px)*.44),250px)}}
+@media (min-width:901px) and (max-height:960px){.band{padding:76px 0}.hd{margin-bottom:36px}.hd h2,.intro h2,.side h2{font-size:40px}.kick{margin-bottom:16px}}
+@media (max-width:900px){.band{padding:56px 0}.hd{grid-template-columns:1fr;row-gap:16px;margin-bottom:28px}.hd h2,.intro h2,.side h2{font-size:32px}.hd>p{font-size:16px}
+ .row4{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 56px 8px;gap:56px}.row4>div{flex:0 0 62%;scroll-snap-align:center;min-width:0;opacity:1;transform:none}.row4 .ph{width:100%}}
+@media (prefers-reduced-motion:reduce){.row4>div{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="tick" viewBox="0 0 12 9"><path d="M1.5 4.6l3.2 3 5.8-6.1"/></symbol></svg>
+
+<style>
+.bar{background:#fff}
+.bar .contacts a{color:var(--text2);font-weight:500}.bar .contacts a:first-child{color:var(--ink);font-weight:600}
+.prog{display:flex;align-items:center;gap:10px;font:600 13px/1 var(--font);white-space:nowrap;font-variant-numeric:tabular-nums}
+.prog .ck{width:18px;height:18px}.prog .ck.pop{animation:ckpop .45s var(--ease)}
+.prog i{width:90px;height:4px;border-radius:2px;background:var(--line);overflow:hidden}.prog i b{display:block;height:100%;width:0;background:var(--accent);border-radius:2px;transition:width .5s var(--ease)}
+@keyframes ckpop{40%{transform:scale(1.45)}}
+@media (max-width:900px){.bar .contacts{display:none}.bar .menu{background:var(--bg);white-space:nowrap;flex:none}.bar .wrap{gap:10px}.bar .wrap>a:first-child{flex:none;width:24px;overflow:hidden}.bar .wrap>a:first-child img{max-width:none}.prog i{width:44px}}
+</style>
+<header class="bar">
+  <div class="wrap">
+    <a href="../../index.html" aria-label="Yevhen Aleksandrov, home"><img src="../../img/logo.svg" alt="Yevhen Aleksandrov" width="184" height="24"></a>
+    <div class="prog" aria-hidden="true"><span class="ck" id="pCk"><svg viewBox="0 0 12 9"><path d="M1.5 4.6l3.2 3 5.8-6.1"/></svg></span><span><span id="pNum">0</span> of 9 done</span><i><b id="pBar"></b></i></div>
+    <nav class="contacts">
+      <a class="ul" href="../../index.html">All cases</a>
+      <a class="ul" href="mailto:aleksandrovyevhen@gmail.com">Email me</a>
+      <a class="ul" href="https://t.me/artaleksandrov">Chat on Telegram</a>
+      <a class="ul" href="https://www.linkedin.com/in/yevhen-aleksandrov-52471526b/">LinkedIn</a>
+    </nav>
+    <a class="menu" href="../../index.html">All cases</a>
+  </div>
+</header>
+
+<style>
+.hero{background:linear-gradient(120deg,#3e6bf5,#8a5cf2);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:590fr 590fr;gap:20px;align-items:center;min-height:min(850px,calc(100vh - 68px));padding-top:60px;padding-bottom:60px}
+.hero .logo{display:flex;align-items:center;gap:10px;font:700 24px/1 var(--font);margin:0 0 28px}
+.hero .logo .ck{width:32px;height:32px;border-radius:9px;background:#fff}.hero .logo .ck svg{stroke:var(--accent)}
+.hero h1{font-size:76px;line-height:1.04;letter-spacing:-.03em}
+.hero .sub{font-size:19px;line-height:1.5;max-width:488px;margin:24px 0 28px}
+.tags{display:flex;gap:10px;flex-wrap:wrap}
+.tags span{padding:9px 16px;border-radius:99px;background:rgba(255,255,255,.16);font:600 14px/1 var(--font);opacity:0;transform:scale(.7);animation:pop .5s var(--ease) forwards;animation-delay:calc(.9s + var(--i)*.09s)}
+@keyframes pop{to{opacity:1;transform:none}}
+.fan{position:relative;height:calc(var(--fw,300px)*2.2)}
+.fan>div{position:absolute;left:50%;top:50%;width:var(--fw,300px);margin-left:calc(var(--fw,300px)/-2);margin-top:calc(var(--fw,300px)*-1.04);animation:fanIn 1.2s var(--ease) .25s both;transform:translate(calc(var(--x) + var(--x)*var(--k,0)),var(--y)) rotate(calc(var(--r) + var(--r)*var(--k,0)*.6)) scale(var(--s))}
+.fan>div:nth-child(1){--x:-56%;--r:-7deg;--s:.77;--y:4%}.fan>div:nth-child(2){--x:56%;--r:7deg;--s:.77;--y:0%}.fan>div:nth-child(3){--x:0%;--r:0deg;--s:1;--y:0%}
+@keyframes fanIn{from{transform:translate(0,3%) rotate(0deg) scale(var(--s))}}
+@media (min-width:901px){:root{--fw:clamp(180px,calc((100vh - 190px)*.44),300px)}}
+@media (min-width:901px) and (max-height:960px){.hero h1{font-size:56px}.hero .wrap{padding-top:32px;padding-bottom:32px}.hero .sub{font-size:17px;margin:16px 0 20px}.hero .logo{margin-bottom:18px}}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:40px;padding-bottom:20px}.hero h1{font-size:42px}.hero .sub{font-size:16px}.fan{--fw:46vw;margin-top:10px}}
+@media (prefers-reduced-motion:reduce){.tags span{opacity:1;transform:none}}
+</style>
+<section class="hero sec" id="top">
+  <div class="wrap">
+    <div>
+      <p class="logo"><span class="ck"><svg viewBox="0 0 12 9"><path d="M1.5 4.6l3.2 3 5.8-6.1"/></svg></span>Sprintly</p>
+      <h1>Planner for personal and shared tasks</h1>
+      <p class="sub">iOS planner designed from scratch: daily planning, shared rooms, onboarding and a dev-ready design system</p>
+      <div class="tags"><span style="--i:0">iOS</span><span style="--i:1">Planning</span><span style="--i:2">Collaboration</span><span style="--i:3">Design system</span></div>
+    </div>
+    <div class="fan" id="fan"><div><span class="ph" style="--a:2.0729"><img src="img/onb2.webp" alt="" loading="eager" decoding="async"></span></div><div><span class="ph" style="--a:2.0729"><img src="img/paywall.webp" alt="" loading="eager" decoding="async"></span></div><div><span class="ph" style="--a:2.0754"><img src="img/home.webp" alt="" loading="eager" decoding="async"></span></div></div>
+  </div>
+</section>
+
+<style>
+.intro{display:grid;grid-template-columns:488fr 590fr;column-gap:122px}
+.intro .lead{font:500 22px/1.5 var(--font);margin:0 0 36px}
+.meta3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-top:1px solid var(--line);padding-top:36px}
+.meta3 small{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}.meta3 b{font-weight:600;font-size:15px;line-height:1.5}
+.decs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:80px}
+.decs>div{background:var(--bg);border-radius:20px;padding:24px}
+.decs .ck{transform:scale(0);transition:transform .5s var(--ease) calc(var(--i)*.22s + .25s)}.decs.in .ck{transform:none}
+.decs p{margin:24px 0 0;font:600 17px/1.53 var(--font)}
+@media (max-width:900px){.intro{grid-template-columns:1fr;row-gap:20px}.intro .lead{font-size:18px;margin-bottom:24px}.meta3{grid-template-columns:1fr 1fr;padding-top:24px}.meta3>:last-child{grid-column:1/-1}.decs{grid-template-columns:1fr;gap:12px;margin-top:36px}.decs p{margin-top:16px}}
+@media (prefers-reduced-motion:reduce){.decs .ck{transform:none}}
+</style>
+<section class="band w sec" id="overview">
+  <div class="wrap">
+    <div class="intro rv"><div><p class="kick">Overview</p><h2>Tasks, notes and shared rooms in one app</h2></div>
+      <div><p class="lead">Sprintly is an iOS planner that brings tasks, notes and shared rooms into one app. I designed it from scratch: the user flow from first launch to Pro, onboarding, monetization, daily planning screens and a design system ready for developer handoff.</p><div class="meta3"><div><small>Role</small><b>Product designer</b></div><div><small>Platform</small><b>iOS</b></div><div><small>Scope</small><b>User flow, onboarding, paywall, core screens, design system</b></div></div></div></div>
+    <div class="decs rv">
+      <div><span class="ck" style="--i:0"><svg viewBox="0 0 12 9"><path d="M1.5 4.6l3.2 3 5.8-6.1"/></svg></span><p>Value first, setup second: three screens explain the product before a quick personalization step</p></div>
+      <div><span class="ck" style="--i:1"><svg viewBox="0 0 12 9"><path d="M1.5 4.6l3.2 3 5.8-6.1"/></svg></span><p>Shared rooms with QR invites turn a personal planner into a tool for teams and families</p></div>
+      <div><span class="ck" style="--i:2"><svg viewBox="0 0 12 9"><path d="M1.5 4.6l3.2 3 5.8-6.1"/></svg></span><p>Every screen is built from one component set, so the UI stays consistent and dev-ready</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.lbl{display:flex;gap:12px;align-items:flex-start;margin-bottom:22px;min-height:44px}
+.lbl i{flex:none;width:32px;height:32px;border-radius:50%;margin-top:4px;display:grid;place-items:center;font:700 15px/1 var(--font);font-style:normal;color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent);transition:background .4s,color .4s;transition-delay:calc(var(--i)*.3s + .3s)}
+.row4.in .lbl i{background:var(--accent);color:#fff}
+.lbl b{display:block;font:700 17px/1.4 var(--font)}.lbl span{display:block;font-size:13px;line-height:1.4;color:var(--text2)}
+@media (prefers-reduced-motion:reduce){.lbl i{background:var(--accent);color:#fff}}
+</style>
+<section class="band sec" id="flow">
+  <div class="wrap">
+    <div class="hd rv"><div><p class="kick">User flow</p><h2>From first launch to Pro</h2></div><p>Show value, personalize, then offer a free trial. Four steps from install to Pro</p></div>
+    <div class="row4 rv">
+      <div style="--i:0"><div class="lbl"><i>1</i><div><b>Onboarding</b><span>Three screens explain the product</span></div></div><span class="ph" style="--a:2.0729"><img src="img/onb1.webp" alt="" loading="lazy" decoding="async"></span></div>
+      <div style="--i:1"><div class="lbl"><i>2</i><div><b>Setup</b><span>A quick step sets up the first rooms</span></div></div><span class="ph" style="--a:2.0729"><img src="img/setup.webp" alt="" loading="lazy" decoding="async"></span></div>
+      <div style="--i:2"><div class="lbl"><i>3</i><div><b>Paywall</b><span>A 7-day free trial offer</span></div></div><span class="ph" style="--a:2.0729"><img src="img/paywall.webp" alt="" loading="eager" decoding="async"></span></div>
+      <div style="--i:3"><div class="lbl"><i>4</i><div><b>Home</b><span>The day view with the first tasks</span></div></div><span class="ph" style="--a:2.0754"><img src="img/home.webp" alt="" loading="eager" decoding="async"></span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.pin{height:460vh;position:relative;background:#fff}
+.pin .stick{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.scene{display:grid;grid-template-columns:692fr 488fr;gap:20px;align-items:center}
+.side p.lead{max-width:488px;margin-top:14px}
+.list{margin-top:32px;max-width:590px;background:var(--bg);border-radius:24px;padding:8px;display:grid;gap:4px}
+.it{display:grid;grid-template-columns:26px 1fr;gap:16px;padding:16px 18px;border-radius:18px;cursor:pointer;transition:background .35s}
+.it.on{background:#fff;box-shadow:0 8px 24px -14px rgba(14,21,37,.25)}
+.it .bx{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px #cfd6e4;display:grid;place-items:center;transition:background .3s,box-shadow .3s}
+.it.on .bx{box-shadow:inset 0 0 0 2px var(--accent)}
+.it .bx{position:relative}.it .bx svg{position:absolute;left:50%;top:50%;margin:-4.1px 0 0 -5.5px;width:11px;height:8.25px;stroke:#fff;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:14;stroke-dashoffset:14;transition:stroke-dashoffset .35s .1s}
+.it.done .bx{background:var(--accent);box-shadow:none}.it.done .bx svg{stroke-dashoffset:0}
+.it b{font:700 17px/24px var(--font);background:linear-gradient(currentColor,currentColor) 0 55%/0 1.5px no-repeat;transition:background-size .4s var(--ease),color .3s}
+.it.done b{color:var(--mut);background-size:100% 1.5px}
+.it span{display:grid;grid-template-rows:0fr;font-size:14px;line-height:20px;color:var(--text2);transition:grid-template-rows .4s var(--ease)}.it span u{overflow:hidden;text-decoration:none}
+.it.on span,.it.todo span{grid-template-rows:1fr}
+.gph{position:relative;width:var(--gw,340px);margin:0 auto}
+.gph .ph+.ph{position:absolute;inset:0}.gph .ph{opacity:0;transform:translateY(14px);transition:opacity .45s,transform .6s var(--ease)}.gph .ph.on{opacity:1;transform:none}
+@media (min-width:901px){:root{--gw:clamp(200px,calc((100vh - 150px)*.44),340px)}}
+@media (max-width:900px){.pin{height:auto}.pin .stick{position:static;height:auto;display:block;padding:56px 0;overflow:visible}.scene{grid-template-columns:1fr;gap:36px}.gph{width:240px}}
+</style>
+<section class="pin sec" id="daily">
+  <div class="stick"><div class="wrap" style="width:100%"><div id="dFit"><div class="scene">
+    <div class="side">
+      <p class="kick">Daily planning</p><h2>Plan the day in two taps</h2><p class="lead">Day view, task details and a date sheet, all built from one set of components</p>
+      <div class="list" id="list">
+        <div class="it on" data-click><span class="bx"><svg viewBox="0 0 12 9"><path d="M1.5 4.6l3.2 3 5.8-6.1"/></svg></span><div><b>Open the day</b></div></div>
+        <div class="it todo" data-click><span class="bx"><svg viewBox="0 0 12 9"><path d="M1.5 4.6l3.2 3 5.8-6.1"/></svg></span><div><b>Open a task</b></div></div>
+        <div class="it todo" data-click><span class="bx"><svg viewBox="0 0 12 9"><path d="M1.5 4.6l3.2 3 5.8-6.1"/></svg></span><div><b>Set the time</b><span><u>Date, time, reminder and repeat in one bottom sheet</u></span></div></div>
+        <div class="it todo" data-click><span class="bx"><svg viewBox="0 0 12 9"><path d="M1.5 4.6l3.2 3 5.8-6.1"/></svg></span><div><b>Add a note</b><span><u>Notes sit next to tasks, one tab away</u></span></div></div>
+      </div>
+    </div>
+    <div class="gph" id="gph"><span class="ph on" style="--a:2.0754"><img src="img/home.webp" alt="" loading="eager" decoding="async"></span><span class="ph" style="--a:2.0677"><img src="img/task.webp" alt="" loading="eager" decoding="async"></span><span class="ph" style="--a:2.0677"><img src="img/date.webp" alt="" loading="eager" decoding="async"></span><span class="ph" style="--a:2.0677"><img src="img/notes.webp" alt="" loading="eager" decoding="async"></span></div>
+  </div></div></div></div>
+</section>
+
+<style>
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,var(--cw,290px)));justify-content:space-around;align-items:start}
+.three .cap{text-align:center;margin:22px 0 0}.cap b{display:block;font:700 17px/1.4 var(--font)}.cap span{display:block;font-size:14px;line-height:1.45;color:var(--text2);margin-top:2px}
+@media (min-width:901px){:root{--cw:clamp(160px,calc((100vh - 440px)*.44),290px)}}
+@media (max-width:900px){.three{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 56px 8px;gap:56px}.three>div{flex:0 0 62%;scroll-snap-align:center;min-width:0;margin-top:0!important}}
+</style>
+<section class="band s sec" id="rooms">
+  <div class="wrap">
+    <div class="hd rv"><div><p class="kick">Together and progress</p><h2>Shared rooms, visible progress</h2></div><p>Invite people with a QR code, split tasks and track results week by week</p></div>
+    <div class="three" id="drift">
+      <div style="margin-top:40px"><div class="dr" data-s="-.05"><span class="ph" style="--a:2.0754"><img src="img/rooms.webp" alt="" loading="lazy" decoding="async"></span><p class="cap"><b>Rooms</b><span>Personal, Family and Work in one list</span></p></div></div>
+      <div><div class="dr" data-s=".05"><span class="ph" style="--a:2.0754"><img src="img/share.webp" alt="" loading="lazy" decoding="async"></span><p class="cap"><b>Room share</b><span>Scan the code or share a link to plan together</span></p></div></div>
+      <div style="margin-top:80px"><div class="dr" data-s="-.09"><span class="ph" style="--a:2.0754"><img src="img/insights.webp" alt="" loading="lazy" decoding="async"></span><p class="cap"><b>Insights</b><span>Progress and streaks, week by week</span></p></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ocap{display:grid;grid-template-columns:auto 1fr;gap:12px;margin:22px 0 0}.ocap i{font:700 15px/22px var(--font);font-style:normal;color:var(--accent)}
+.ocap b{display:block;font:700 16px/22px var(--font)}.ocap span{display:block;font-size:14px;line-height:20px;color:var(--text2);margin-top:2px}
+</style>
+<section class="band sec" id="onboarding">
+  <div class="wrap">
+    <div class="hd rv"><div><p class="kick">Onboarding</p><h2>Value first, questions second</h2></div><p>Three illustrated screens explain the product, then a quick setup step personalizes rooms</p></div>
+    <div class="row4 rv">
+      <div style="--i:0"><span class="ph" style="--a:2.0729"><img src="img/onb1.webp" alt="" loading="lazy" decoding="async"></span><p class="ocap"><i>01</i><span style="margin:0;color:inherit"><b>Plan your day in one place</b><span>Tasks, notes and calendar in a single flow</span></span></p></div>
+      <div style="--i:1"><span class="ph" style="--a:2.0729"><img src="img/onb2.webp" alt="" loading="eager" decoding="async"></span><p class="ocap"><i>02</i><span style="margin:0;color:inherit"><b>Plan together with your people</b><span>Rooms for family, friends or a team</span></span></p></div>
+      <div style="--i:2"><span class="ph" style="--a:2.0729"><img src="img/onb3.webp" alt="" loading="lazy" decoding="async"></span><p class="ocap"><i>03</i><span style="margin:0;color:inherit"><b>See your progress</b><span>Grow every week</span></span></p></div>
+      <div style="--i:3"><span class="ph" style="--a:2.0729"><img src="img/setup.webp" alt="" loading="lazy" decoding="async"></span><p class="ocap"><i>04</i><span style="margin:0;color:inherit"><b>What will you use Sprintly for?</b><span>Answers set up the first rooms</span></span></p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.dark{background:#0e1525;color:#fff}.dark .hd>p{color:#a9b4c8}.dark .kick{color:#8fb0ff}
+.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.path{background:#1a2236;border-radius:28px;padding:40px 32px 36px;opacity:0;transform:translateY(60px);transition:opacity .7s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i)*.16s)}
+.paths.in .path{opacity:1;transform:none}
+.path .ph{width:min(240px,100%);margin:0 auto 28px}
+.path em{display:inline-block;padding:7px 10px;border-radius:8px;font:700 12px/1 var(--font);font-style:normal;background:#2a3552;color:#a9b4c8;transition:background .4s,color .4s;transition-delay:calc(var(--i)*.35s + .7s)}
+.paths.in .path em{background:var(--accent);color:#fff}
+.path h3{font-size:26px;line-height:1.15;margin:14px 0 8px}.path p{margin:0;font-size:15px;line-height:1.53;color:#a9b4c8}
+@media (min-width:901px) and (max-height:960px){.path{padding:28px 28px 28px}.path .ph{width:min(calc((100vh - 480px)*.44),240px);margin-bottom:22px}}
+@media (max-width:900px){.paths{grid-template-columns:1fr;gap:12px}.path{opacity:1;transform:none;padding:28px 22px}.path .ph{width:200px}}
+@media (prefers-reduced-motion:reduce){.path{opacity:1;transform:none}.path em{background:var(--accent);color:#fff}}
+</style>
+<section class="band dark sec" id="money">
+  <div class="wrap">
+    <div class="hd rv"><div><p class="kick">Monetization</p><h2>Three paths to Pro</h2></div><p>Paywall after onboarding, locked Insights and a Pro banner in Settings lead users to upgrade</p></div>
+    <div class="paths rv">
+      <div class="path" style="--i:0"><span class="ph" style="--a:2.0729"><img src="img/paywall.webp" alt="" loading="eager" decoding="async"></span><em>Path 1</em><h3>After onboarding</h3><p>A paywall with yearly and monthly plans and a 7-day free trial</p></div>
+      <div class="path" style="--i:1"><span class="ph" style="--a:2.0754"><img src="img/locked.webp" alt="" loading="lazy" decoding="async"></span><em>Path 2</em><h3>Locked Insights</h3><p>A preview of the Pro feature with an unlock offer on top</p></div>
+      <div class="path" style="--i:2"><span class="ph" style="--a:2.0754"><img src="img/settings.webp" alt="" loading="lazy" decoding="async"></span><em>Path 3</em><h3>Settings</h3><p>A Sprintly Pro banner above the account settings</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ds{display:grid;grid-template-columns:692fr 488fr;gap:20px}
+.ds .card{background:#fff;border-radius:28px;padding:36px}
+.ds .t{font:700 12px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 22px}
+.sws{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 14px}
+.sws i{display:block;height:64px;border-radius:14px;margin-bottom:10px;transform:scale(.6);opacity:0;transition:.5s var(--ease) calc(var(--i)*.07s)}.ds.in .sws i{transform:none;opacity:1}
+.sws b{display:block;font:600 14px/1.4 var(--font)}.sws small{font-size:13px;color:var(--mut)}
+.spec{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:16px}.spec small{font-size:13px;color:var(--mut);white-space:nowrap}
+.ds .card.type{display:flex;flex-direction:column}.type .spec{flex:1;align-items:center;margin:0;padding:10px 0;border-top:1px solid var(--line)}.type .spec:first-of-type{border-top:0}
+.ds .compw{background:#fff;border-radius:32px;display:flex;align-items:center}.ds .comp{width:100%;height:auto;border-radius:32px}
+.ds .card.one{background:var(--accent);color:#fff;display:flex;flex-direction:column;gap:24px}.one .t{color:#fff;margin:0}
+.one .in{background:#fff;color:var(--ink);border-radius:20px;padding:24px;display:grid;gap:22px}
+.one h4{font:700 12px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 14px}
+.one .r{display:flex;gap:20px;align-items:center}
+.cb{width:33px;height:33px;border-radius:50%;box-shadow:inset 0 0 0 2px #e3e7ef;display:grid;place-items:center}.cb.y{background:var(--accent);box-shadow:none}.cb svg{display:block;width:13px;height:9.75px;stroke:#fff;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.tg{width:69px;height:42px;border-radius:21px;background:#e3e7ef;position:relative;transition:background .4s}.tg::after{content:"";position:absolute;left:4px;top:4px;width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(14,21,37,.2);transition:transform .4s var(--ease)}
+.tg.y{background:var(--accent)}.tg.y::after{transform:translateX(27px)}
+.av{width:47px;height:47px;border-radius:50%;background:#8b5cf6;color:#fff;display:grid;place-items:center;font:700 16px/1 var(--font)}
+.states{background:var(--bg);border-radius:16px;padding:8px;display:grid;gap:10px}
+.st{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:12px;font:600 16px/1.3 var(--font)}
+.st u{flex:none;width:24px;height:24px;border-radius:7px;box-shadow:inset 0 0 0 2px #c9d1e0;display:grid;place-items:center;text-decoration:none;transition:background .3s,box-shadow .3s}
+.st u{position:relative}.st u svg{position:absolute;left:50%;top:50%;margin:-4.1px 0 0 -5.5px;width:11px;height:8.25px;stroke:#fff;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:14;stroke-dashoffset:14;transition:stroke-dashoffset .35s}
+.st.f{background:var(--soft)}.st.f u{box-shadow:inset 0 0 0 2px var(--accent)}
+.st.c u{background:var(--accent);box-shadow:none}.st.c u svg{stroke-dashoffset:0}.st.c span{color:var(--mut);text-decoration:line-through}
+.one .say{margin:auto 0 0;font:600 20px/1.45 var(--font)}
+@media (max-width:900px){.ds{grid-template-columns:1fr;gap:12px}.ds .card{padding:22px}.sws{grid-template-columns:repeat(2,1fr)}.ds .card.type{display:flex;flex-direction:column}.type .spec{flex:1;align-items:center;margin:0;padding:10px 0;border-top:1px solid var(--line)}.type .spec:first-of-type{border-top:0}
+.ds .comp,.ds .compw{border-radius:22px}}
+@media (prefers-reduced-motion:reduce){.sws i{transform:none;opacity:1}}
+</style>
+<section class="band sec" id="system">
+  <div class="wrap">
+    <div class="hd rv"><div><p class="kick">Design system</p><h2>Ready for developer handoff</h2></div><p>Color variables, type scale and reusable components keep the UI consistent and dev-ready</p></div>
+    <div class="ds rv" style="margin-bottom:20px">
+      <div class="card"><p class="t">Color variables</p><div class="sws" id="sws"></div></div>
+      <div class="card type"><p class="t">Typography, Plus Jakarta Sans</p>
+        <div class="spec"><b style="font:700 30px/1.13 var(--font);letter-spacing:-.02em">June 30</b><small>Display 30</small></div>
+        <div class="spec"><b style="font:700 17px/1.4 var(--font)">Update database</b><small>Title 17</small></div>
+        <div class="spec"><b style="font:500 15px/1.4 var(--font)">Backup current data</b><small>Body 15</small></div>
+        <div class="spec"><b style="font:500 12px/1.4 var(--font);color:var(--text2)">9:45, Medium priority</b><small>Caption 12</small></div></div>
+    </div>
+    <div class="ds rv">
+      <div class="compw"><img class="comp" src="img/components.webp" alt="Components: checkbox, toggle, avatars, chips, tabs, buttons, search, segmented control, tab bar" loading="lazy"></div>
+      <div class="card one"><p class="t">One set</p>
+        <div class="in">
+          <div><h4>Checkbox</h4><div class="r"><span class="cb"></span><span class="cb y"><svg viewBox="0 0 12 9"><path d="M1.5 4.6l3.2 3 5.8-6.1"/></svg></span></div></div>
+          <div><h4>Toggle</h4><div class="r"><span class="tg"></span><span class="tg" id="tg2"></span></div></div>
+          <div><h4>Avatar</h4><div class="r"><span class="av">JH</span><span class="av">JH</span><span class="av">JH</span><span class="av">JH</span></div></div>
+          <div><h4>Checklist item</h4><div class="states" id="states">
+            <div class="st"><u><svg viewBox="0 0 12 9"><path d="M1.5 4.6l3.2 3 5.8-6.1"/></svg></u><span>Unchecked</span></div>
+            <div class="st"><u><svg viewBox="0 0 12 9"><path d="M1.5 4.6l3.2 3 5.8-6.1"/></svg></u><span>Focused</span></div>
+            <div class="st"><u><svg viewBox="0 0 12 9"><path d="M1.5 4.6l3.2 3 5.8-6.1"/></svg></u><span>Checked</span></div>
+          </div></div>
+        </div>
+        <p class="say">Every screen is built from one component set, so the UI stays consistent and dev-ready</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.more{background:#fff;padding:120px 0 0;position:relative}
+.more .kick{margin-bottom:48px}
+.proj{display:grid;grid-template-columns:407fr 508fr 1fr auto;align-items:center;padding:31px 0;border-top:1px solid var(--line)}
+.proj h3{font-size:32px;margin:0;transition:transform .35s var(--ease)}
+.proj p{margin:0;font-size:15px;line-height:1.5;color:var(--text2);max-width:488px}.proj .ar{font-size:22px;transition:transform .35s var(--ease)}
+.proj:hover h3{transform:translateX(14px)}.proj:hover .ar{transform:translateX(6px);color:var(--accent)}
+.proj img{display:none}
+.pcover{position:fixed;left:0;top:0;width:240px;height:180px;border-radius:14px;object-fit:cover;pointer-events:none;opacity:0;transform:translate(-999px,-999px);transition:opacity .25s;z-index:60;box-shadow:0 30px 60px -24px rgba(14,21,37,.45)}
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:100px;padding:28px 0;font-size:15px}.foot nav{display:flex;gap:28px;color:var(--text2)}
+@media (max-width:900px){.more{padding-top:56px}.more .kick{margin-bottom:24px}.proj{grid-template-columns:64px 1fr auto;gap:4px 14px;padding:18px 0}.proj img{display:block;width:64px;height:48px;border-radius:8px;object-fit:cover;grid-row:1/3}.proj h3{font-size:22px;grid-column:2}.proj p{grid-column:2;font-size:13px}.proj .ar{grid-row:1/3;grid-column:3}.proj i{display:none}.pcover{display:none}.foot{margin-top:48px;flex-direction:column;gap:18px;align-items:flex-start}.foot nav{gap:18px;flex-wrap:wrap}}
+</style>
+<section class="more sec" id="more">
+  <div class="wrap">
+    <p class="kick">More projects</p>
+    <div id="projects"></div>
+    <div class="foot"><img src="../../img/logo.svg" alt="Yevhen Aleksandrov" width="184" height="24"><nav><a class="ul" href="mailto:aleksandrovyevhen@gmail.com">Email me</a><a class="ul" href="https://t.me/artaleksandrov">Chat on Telegram</a><a class="ul" href="https://www.linkedin.com/in/yevhen-aleksandrov-52471526b/">LinkedIn</a></nav></div>
+  </div>
+  <img class="pcover" id="pcover" alt="">
+</section>
+
+<script src="../../js/base.js"></script>
+<script>
+const SW=[['brand/primary','#3E6BF5'],['brand/soft','#E7EDFF'],['text/primary','#0E1525'],['text/secondary','#667085'],['bg/app','#F3F5FA'],['accent/red','#F04F5A'],['accent/orange','#F5A524'],['accent/green','#1FB57A']];
+const PROJECTS=[['duskmap','Duskmap','My own Android product: a companion app for GTA 6 with a map, a progress tracker and a guide','duskmap'],
+ ['fadeback','Fadeback','A redesign of an AI photo restoration app that shows the result before asking for anything','fadeback'],
+ ['unknot','Unknot','A reflection journal for iOS and Android where a thread untangles with every answer','unknot'],
+ ['vibe-hire','Vibe Hire','An iOS job-search app that matches people by soft skills and explains why each job fits','vibe-hire'],
+ ['23-merch','23 Merch','An e-commerce site for a corporate merch studio: desktop and mobile, hero animations and AI product visuals','23-merch'],
+ ['vehicle-dashboard','Vehicle Dashboard','A real-time telemetry dashboard for a self-driving car, built for an investor presentation','dashboard']];
+const READY=new Set(['duskmap','fadeback','unknot','vibe-hire','sprintly','23-merch','vehicle-dashboard']); // ids of case pages that are already transferred
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const onView=(el,fn,opt={threshold:.3})=>{const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fn(e.target);o.unobserve(e.target)}}),opt);o.observe(el)};
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+
+$('#sws').innerHTML=SW.map((s,i)=>`<div><i style="background:${s[1]};--i:${i}"></i><b>${s[0]}</b><small>${s[1]}</small></div>`).join('');
+$('#projects').innerHTML=PROJECTS.map(([id,t,d,c])=>{const ok=READY.has(id);return `<a class="proj" href="${ok?`../${id}/index.html`:'#more'}" ${ok?'':`data-soon="${t} case is being moved to this site"`} data-cover="../../img/covers/${c}.webp"><img src="../../img/covers/${c}.webp" alt="" loading="lazy"><h3>${t}</h3><p>${d}</p><i></i><span class="ar">→</span></a>`}).join('');
+
+// Top bar: the page is a checklist, one section is checked off as you pass it
+const secs=$$('.sec'),pNum=$('#pNum'),pBar=$('#pBar'),pCk=$('#pCk'),fan=$('#fan');let pNow=-1,ticking=false;
+function onScroll(){ticking=false;
+  const max=document.documentElement.scrollHeight-innerHeight;
+  let n=secs.filter(s=>s.getBoundingClientRect().bottom<=innerHeight*.55).length;if(max>0&&scrollY>=max-4)n=secs.length;
+  if(n!==pNow){if(pNow>=0&&n>pNow&&!reduce){pCk.classList.remove('pop');void pCk.offsetWidth;pCk.classList.add('pop')}pNow=n;pNum.textContent=n;pBar.style.width=n/secs.length*100+'%'}
+  if(!reduce)fan.style.setProperty('--k',clamp(scrollY/innerHeight)*.28);daily();drift()}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+
+const prog=el=>{const r=el.getBoundingClientRect(),t=r.height-innerHeight;return t>0?clamp(-r.top/t):0};
+function fit(el){if(innerWidth<=900){el.style.zoom='';return}const avail=innerHeight-Math.max(72,innerHeight*.17);el.style.zoom=1;let z=Math.min(1,avail/el.scrollHeight);el.style.zoom=z;for(let k=0;k<3&&z<1;k++){z=Math.min(1,z*avail/el.getBoundingClientRect().height);el.style.zoom=z}}
+
+// Daily planning: pinned, every scroll step ticks one item and swaps the phone screen
+$$('#gph img').forEach(i=>i.loading='eager');
+const dSec=$('#daily'),its=$$('#list .it'),gph=$$('#gph .ph');let dNow=0;
+function setStep(i){if(i===dNow)return;dNow=i;
+  its.forEach((el,j)=>{el.classList.toggle('done',j<i);el.classList.toggle('on',j===i);el.classList.toggle('todo',j>i)});
+  const p=Math.min(i,3);gph.forEach((el,j)=>el.classList.toggle('on',j===p))}
+function daily(){if(innerWidth<=900)return;setStep(Math.min(4,Math.floor(prog(dSec)*4.7)))}
+its.forEach((el,i)=>el.addEventListener('click',()=>{if(innerWidth<=900){setStep(i);return}const r=dSec.getBoundingClientRect();scrollTo({top:scrollY+r.top+(r.height-innerHeight)*(i+.5)/4.7,behavior:'smooth'})}));
+
+// Shared rooms: phones drift at different speeds
+const drs=$$('#drift .dr');function drift(){if(reduce||innerWidth<=900)return;const r=$('#drift').getBoundingClientRect();const c=r.top+r.height/2-innerHeight/2;drs.forEach(d=>d.style.transform=`translateY(${c*d.dataset.s}px)`)}
+
+// Design system: the checklist states tick in the blue card
+onView($('#states'),el=>{const st=$$('.st',el);const run=()=>{st[1].classList.add('f');st[2].classList.add('c');$('#tg2').classList.add('y')};reduce?run():setTimeout(()=>{st[1].classList.add('f');$('#tg2').classList.add('y');setTimeout(()=>st[2].classList.add('c'),450)},350)},{threshold:.4});
+
+const fitAll=()=>{fit($('#dFit'));onScroll()};
+addEventListener('resize',fitAll);addEventListener('load',fitAll);document.fonts?.ready.then(fitAll);
+
+// More projects: the cover trails the cursor a little and then settles
+{const cov=$('#pcover');let tx=0,ty=0,cx=0,cy=0,run=false,seen=false;
+ const tick=()=>{cx+=(tx-cx)*.16;cy+=(ty-cy)*.16;cov.style.transform=`translate(${cx}px,${cy}px)`;if(run||Math.abs(tx-cx)+Math.abs(ty-cy)>.5)requestAnimationFrame(tick);else seen=false};
+ const aim=e=>{tx=e.clientX-120;ty=e.clientY-112;if(reduce){cx=tx;cy=ty}};
+ $$('.proj').forEach(a=>{a.addEventListener('mouseenter',e=>{aim(e);if(!seen){cx=tx;cy=ty+14;seen=true;requestAnimationFrame(tick)}run=true;cov.src=a.dataset.cover;cov.style.opacity=1});a.addEventListener('mouseleave',()=>{run=false;cov.style.opacity=0});a.addEventListener('mousemove',aim)})}
+
+// base.js ran before the lists above were built, so observe the new .rv blocks too
+{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.rv:not(.in)').forEach(n=>io.observe(n))}
+onScroll();
+</script>
+</body>
+</html>

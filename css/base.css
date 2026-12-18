@@ -1,0 +1,26 @@
+/* Shared styles for the portfolio site: tokens, top bar, type, reveal, footer */
+:root{--font:"Rethink Sans",system-ui,sans-serif;--bg:#fff;--soft:#f6f5f2;--ink:#0b0b0b;--text2:#6e6e6a;--line:#e6e4df;--accent:#f45f00;--dark:#0b0b0b;--dsoft:#a5a5a0;--pad:120px;--max:1200px;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
+.wrap{max-width:calc(var(--max) + var(--pad)*2);margin:0 auto;padding:0 var(--pad)}
+.kick{font:500 13px/1.3 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+h1,h2{font-weight:500;margin:0;letter-spacing:-.035em}
+.bar{position:sticky;top:0;z-index:50;transition:transform .4s var(--ease);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+body.bar-hidden .bar{transform:translateY(-100%)}
+.bar .wrap{height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.bar nav{display:flex;gap:28px;align-items:center;font:500 15px/1 var(--font)}
+.bar .sections a{color:var(--text2);transition:color .2s}.bar .sections a.on,.bar .sections a:hover{color:var(--ink)}
+.bar sup{font:500 10px/1 var(--font);color:var(--accent);margin-left:3px;vertical-align:top;position:relative;top:-2px}
+.ul{position:relative}.ul::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--ease)}.ul:hover::after{transform:scaleX(1)}
+.menu{align-items:center;padding:9px 14px;border-radius:99px;background:var(--soft);font:500 14px/1 var(--font)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0s)}.rv.in{opacity:1;transform:none}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:99px;font:500 14px/1 var(--font);opacity:0;pointer-events:none;transition:.3s var(--ease);z-index:99}.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:900px){:root{--pad:20px}.bar .wrap{height:60px}.bar .sections,.bar .contacts{display:none}.bar .menu{display:inline-flex}}
+@media (min-width:901px){.bar .menu{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* custom cursor: a dot that grows over anything clickable (mouse only, added by base.js) */
+.cur{position:fixed;left:0;top:0;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--cur,var(--accent));pointer-events:none;z-index:999;opacity:0;transition:width .25s var(--ease),height .25s var(--ease),margin .25s var(--ease),opacity .2s,background .25s}
+.cur.big{width:44px;height:44px;margin:-22px;background:var(--cur-big,rgba(244,95,0,.16));box-shadow:inset 0 0 0 1.5px var(--accent)}
+html.has-cur,html.has-cur *{cursor:none!important}
