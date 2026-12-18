@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>23 Merch case study, Yevhen Aleksandrov</title>
+<meta name="description" content="23 Merch case study by Yevhen Aleksandrov, mobile product designer.">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/base.css">
+<style>
+/* 23 Merch theme: warm paper, black ink, hard edges. Onest for text, JetBrains Mono for labels in [ brackets ]. */
+:root{--font:"Onest",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--bg:#f4f3f0;--ink:#111;--text2:#6b6b66;--line:#dedcd6;--accent:#111;--dcard:#1b1b1a;--dtext:#a9a7a0}
+body{font-family:var(--font);background:var(--bg);color:var(--ink)}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;margin:0}
+.band{padding:120px 0;position:relative}.band.w{background:#fff}
+.hd{display:grid;grid-template-columns:590fr 488fr;column-gap:122px;align-items:end;margin-bottom:64px}
+.kick{font:500 13px/1.3 var(--mono);letter-spacing:0;text-transform:none;color:var(--text2);margin:0 0 22px}
+.hd h2,.intro h2{font-size:48px;line-height:1.06}
+.hd>p{margin:0;font-size:17px;line-height:1.53;color:var(--text2)}
+.mono{font-family:var(--mono)}
+.fig{margin:0}.fig img{width:100%;height:auto}.fig figcaption{font:500 16px/1.3 var(--font);margin-top:16px}
+/* the site cursor: a small ring that blends with the page, grows over large targets and steps aside on small controls */
+.cur{width:16px;height:16px;margin:-8px;background:transparent;box-shadow:inset 0 0 0 1.5px #fff;mix-blend-mode:difference}
+.cur.big{width:40px;height:40px;margin:-20px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1.5px #fff}
+.cur.off{visibility:hidden}
+html.has-cur [data-sys],html.has-cur [data-sys] *{cursor:pointer!important}html.has-cur input{cursor:text!important}
+@media (min-width:901px) and (max-height:960px){.band{padding:76px 0}.hd{margin-bottom:36px}.hd h2,.intro h2{font-size:42px}.kick{margin-bottom:16px}}
+@media (max-width:900px){.band{padding:56px 0}.hd{grid-template-columns:1fr;row-gap:16px;margin-bottom:28px}.hd h2,.intro h2{font-size:32px}.hd>p{font-size:16px}}
+</style>
+</head>
+<body>
+
+<style>
+.bar .contacts a{color:var(--ink);font-weight:600}.bar .contacts a:first-child{color:var(--text2);font-weight:400}
+.cnt{display:flex;align-items:center;gap:10px;font:500 13px/1 var(--mono);white-space:nowrap}
+.cnt i{width:72px;height:2px;background:var(--line);overflow:hidden}.cnt i b{display:block;height:100%;width:0;background:var(--ink);transition:width .5s var(--ease)}
+@media (max-width:900px){.bar .contacts{display:none}.bar .menu{background:#fff;white-space:nowrap;flex:none;border-radius:2px}.bar .wrap{gap:10px}.bar .wrap>a:first-child{flex:none;width:24px;overflow:hidden}.bar .wrap>a:first-child img{max-width:none}.cnt i{width:40px}}
+</style>
+<header class="bar">
+  <div class="wrap">
+    <a href="../../index.html" aria-label="Yevhen Aleksandrov, home"><img src="../../img/logo.svg" alt="Yevhen Aleksandrov" width="184" height="24"></a>
+    <div class="cnt" aria-hidden="true"><span>[ <span id="cNum">01</span> / 11 ]</span><i><b id="cBar"></b></i></div>
+    <nav class="contacts">
+      <a class="ul" href="../../index.html">All cases</a>
+      <a class="ul" href="mailto:aleksandrovyevhen@gmail.com">Email me</a>
+      <a class="ul" href="https://t.me/artaleksandrov">Chat on Telegram</a>
+      <a class="ul" href="https://www.linkedin.com/in/yevhen-aleksandrov-52471526b/">LinkedIn</a>
+    </nav>
+    <a class="menu" href="../../index.html">All cases</a>
+  </div>
+</header>
+
+<style>
+.hero{padding:72px 0 96px}
+.trow{display:grid;grid-template-columns:590fr 488fr;column-gap:122px;align-items:end;margin-bottom:56px}
+.hero h1{font-size:72px;font-weight:800;line-height:.99;letter-spacing:-.03em}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(.5em);animation:rise .8s var(--ease) forwards;animation-delay:calc(var(--i)*.07s + .1s)}
+@keyframes rise{to{opacity:1;transform:none}}
+.hero .lead{font-size:18px;line-height:1.5;color:var(--text2);margin:0 0 20px}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tags>*{padding:8px 14px;border:1px solid var(--ink);border-radius:2px;font:500 12px/1 var(--mono)}
+.tags a{background:var(--ink);color:#fff;transition:box-shadow .15s,transform .15s}.tags a:hover{box-shadow:4px 4px 0 var(--text2)}
+/* x-ray scene: wireframes underneath, the real photo shows only inside the lens */
+.xray{position:relative;aspect-ratio:1200/683;border-radius:4px;overflow:hidden;background:#f1f1f1;touch-action:pan-y;--x:66%;--y:40%;--r:11.46%}
+.xray>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.xray .real{clip-path:circle(var(--rr,0px) at var(--x) var(--y));transition:clip-path 0s}
+.xray .ring{position:absolute;left:var(--x);top:var(--y);width:calc(var(--rr,0px)*2);height:calc(var(--rr,0px)*2);margin:calc(var(--rr,0px)*-1);border-radius:50%;box-shadow:inset 0 0 0 1.6px #14120d;pointer-events:none}
+.xray .ring::before{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#14120d}
+.xray .tagx{position:absolute;left:var(--x);top:var(--y);transform:translate(calc(var(--rr,0px)*.72),calc(var(--rr,0px)*.72));background:#14120d;color:#fff;font:500 11px/1 var(--mono);padding:6px 8px;border-radius:3px;white-space:nowrap;pointer-events:none}
+.xray.mini .tagx{display:none}.xray.mini .ring::before{width:4px;height:4px;margin:-2px}
+.hero .xray{max-width:calc((100vh - 120px)*1.757);margin:0 auto}
+.hint{display:flex;justify-content:space-between;gap:16px;margin-top:16px;font:500 12px/1.4 var(--mono);color:var(--text2)}.hint a{color:var(--ink)}
+@media (min-width:901px) and (max-height:960px){.hero{padding:44px 0 64px}.hero h1{font-size:58px}.trow{margin-bottom:36px}}
+@media (max-width:900px){.hero{padding:36px 0 48px}.trow{grid-template-columns:1fr;row-gap:20px;margin-bottom:28px}.hero h1{font-size:40px}.hero .lead{font-size:16px}.hero .xray{max-width:none;margin:0 -8px}.hint{flex-direction:column;gap:8px}}
+@media (prefers-reduced-motion:reduce){.hero h1 span{opacity:1;transform:none}}
+</style>
+<section class="hero sec" id="top">
+  <div class="wrap">
+    <div class="trow">
+      <div><p class="kick">[ 23 Merch ]</p><h1 id="h1">Website for a corporate merch studio</h1></div>
+      <div><p class="lead">E-commerce site designed end to end: desktop and mobile versions of every page, search, a request flow instead of checkout, animations and AI product visuals.</p>
+        <div class="tags"><span>E-commerce</span><span>Desktop + mobile</span><span>Motion</span><span>AI visuals</span><a href="https://23merch.com" target="_blank" rel="noopener">Live site</a></div></div>
+    </div>
+    <div class="xray" data-xray="follow" data-click><img src="img/hero-wire.webp" alt="Product wireframes: a hoodie, a bottle, a cap and an umbrella" width="1680" height="957" loading="eager"><img class="real" src="img/hero-photo.webp" alt="" loading="eager"><i class="ring"></i><b class="tagx">X-RAY CURSOR</b></div>
+    <div class="hint"><span id="hintT">Move the cursor: the x-ray scanner works across the whole scene</span><a class="ul" href="https://23merch.com" target="_blank" rel="noopener">23merch.com ↗</a></div>
+  </div>
+</section>
+
+<style>
+.intro{display:grid;grid-template-columns:387fr 692fr;column-gap:121px}
+.intro .lead{font-size:20px;line-height:1.5;margin:0 0 28px}
+.meta3{display:grid;grid-template-columns:186fr 186fr 279fr;gap:20px}
+.meta3 small{display:block;font:500 12px/1.4 var(--mono);color:var(--text2);margin-bottom:6px}.meta3 b{font-weight:500;font-size:15px;line-height:1.53}
+.decs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.decs div{background:#fff;border:1px solid var(--line);border-radius:4px;padding:28px}
+.decs small{font:500 14px/1 var(--mono);color:var(--text2)}.decs p{margin:18px 0 0;font:500 17px/1.53 var(--font)}
+@media (max-width:900px){.intro{grid-template-columns:1fr;row-gap:20px}.intro .lead{font-size:17px}.meta3{grid-template-columns:1fr 1fr}.meta3>:last-child{grid-column:1/-1}.decs{grid-template-columns:1fr;gap:12px;margin-top:32px}}
+</style>
+<section class="band sec" id="overview" style="padding-top:96px">
+  <div class="wrap">
+    <div class="intro rv"><div><p class="kick">[ Overview ]</p><h2>Designed end to end, shipped with motion</h2></div>
+      <div><p class="lead">23 Merch is a corporate merch studio from Kharkiv. I designed their e-commerce website end to end: structure, every page for desktop and mobile, search, a request flow instead of checkout, an interactive hero and AI product visuals, with details specified for development.</p><div class="meta3"><div><small>Role</small><b>UI/UX designer</b></div><div><small>Platform</small><b>Web, desktop and mobile</b></div><div><small>Scope</small><b>Information architecture, UI design, interactions, AI visuals, developer handoff</b></div></div></div></div>
+    <div class="decs"><div class="rv"><small>01</small><p>A request instead of checkout, because corporate orders need a quote, not a card payment.</p></div><div class="rv" style="--d:.1s"><small>02</small><p>An x-ray hero turns the product wireframe into the brand’s visual signature.</p></div><div class="rv" style="--d:.2s"><small>03</small><p>Decoration methods are shown with realistic macro visuals, so clients choose by seeing.</p></div></div>
+  </div>
+</section>
+
+<style>
+.dark{background:#111;color:#fff}.dark .kick,.dark .hd>p{color:var(--dtext)}
+.mc{background:var(--dcard);border:1px solid rgba(255,255,255,.1);border-radius:4px;padding:36px;margin-bottom:20px}
+.mh{display:grid;grid-template-columns:554fr 450fr;column-gap:122px;margin-bottom:28px}
+.mh h3{font-size:28px;line-height:1.15;display:flex;gap:16px;align-items:baseline}.mh h3 small{font:500 14px/1 var(--mono);color:var(--dtext)}
+.mh p{margin:0 0 14px;font-size:16px;line-height:1.5;color:var(--dtext)}
+.mtag{display:inline-block;padding:6px 10px;border:1px solid rgba(255,255,255,.5);border-radius:2px;font:500 11px/1 var(--mono)}
+.mh.col{grid-template-columns:1fr;row-gap:16px}
+.capm{font:500 12px/1.4 var(--mono);color:var(--dtext);margin:12px 0 0}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.mrow{display:grid;grid-template-columns:387fr 793fr;gap:20px}.mrow .mc{margin-bottom:20px}
+/* 02 thread and needle */
+.advpin{height:300vh;margin-bottom:20px}.advpin>.mc{position:sticky;top:84px;margin:0}
+.adv{position:relative;aspect-ratio:1128/586;width:min(100%,calc((100vh - 300px)*1.925));margin:0 auto;background:#fff;border-radius:2px;overflow:hidden}
+.adv img{position:absolute;max-width:none;height:auto}
+.adv .h{left:2.75%;top:8.5%;width:53.3%}
+.adv .t{position:absolute;left:2.75%;top:33.8%;width:131.4%;height:66.2%;will-change:transform}.adv .t img{left:0;top:0;width:100%}
+.adv svg{position:absolute;left:0;top:65.5%;width:95.14%;height:auto;overflow:visible}
+.adv svg path{fill:none;stroke:#14110d}
+@media (max-width:900px){.advpin{height:auto}.advpin>.mc{position:static}.adv{width:100%}}
+/* 03 preloader */
+.mrow>.mc{display:flex;flex-direction:column}.pre{position:relative;width:min(230px,66%);margin:auto;aspect-ratio:1/2.0702}
+.pre img{position:absolute;left:-22%;top:-2.9%;width:144%;max-width:none;height:auto}
+.pre .cov{position:absolute;left:26%;top:38%;width:48%;height:21%;background:#f8f8f8;transform-origin:100% 50%;animation:paint 3.6s cubic-bezier(.6,0,.2,1) infinite}
+.pre .mk{position:absolute;width:5%;height:2.4%;border:1.5px solid #14110d;animation:blink 3.6s steps(1) infinite}
+.pre .mk:nth-of-type(1){left:10%;top:6%;border-right:0;border-bottom:0}.pre .mk:nth-of-type(2){right:10%;top:6%;border-left:0;border-bottom:0}
+.pre .mk:nth-of-type(3){left:10%;bottom:6%;border-right:0;border-top:0}.pre .mk:nth-of-type(4){right:10%;bottom:6%;border-left:0;border-top:0}
+@keyframes paint{0%,8%{transform:scaleX(1)}55%,100%{transform:scaleX(0)}}
+@keyframes blink{0%,24%,48%{opacity:1}12%,36%,60%,100%{opacity:0}}
+/* 04 cursor states */
+.sts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stc{background:#fff;color:#14110d;border-radius:4px;padding:16px}
+.stage{background:#f7f7f5;height:120px;display:grid;place-items:center;position:relative;margin-bottom:16px}
+.stc h4{margin:0 0 10px;font:600 15px/1.27 var(--font);display:flex;gap:8px}.stc h4 small{font:500 12px/1.6 var(--mono);color:var(--text2)}
+.stc p{margin:0;font-size:13px;line-height:1.46;color:var(--text2);padding-left:16px}
+.rg{position:absolute;border-radius:50%;box-shadow:inset 0 0 0 1.5px #14110d;width:16px;height:16px;left:50%;top:50%;margin:-8px}
+.s1 .rg{animation:wander 5s ease-in-out infinite}
+@keyframes wander{0%,100%{transform:translate(-22px,8px)}33%{transform:translate(20px,-14px)}66%{transform:translate(8px,16px)}}
+.bq{background:#14110d;color:#fff;font:600 15px/1 var(--font);padding:16px 26px}
+.s2 .rg{animation:grow 3.2s var(--ease) infinite}
+@keyframes grow{0%,15%{transform:translate(-70px,26px) scale(1);background:transparent;box-shadow:inset 0 0 0 1.5px #14110d}45%,85%{transform:translate(26px,0) scale(2.5);background:rgba(255,255,255,.25);box-shadow:inset 0 0 0 .6px #fff}100%{transform:translate(-70px,26px) scale(1);background:transparent;box-shadow:inset 0 0 0 1.5px #14110d}}
+.stp{display:inline-grid;grid-template-columns:repeat(3,38px);height:40px;border:1px solid #e3e1dc;background:#f7f7f5;font:600 15px/38px var(--font);text-align:center;position:relative}
+.stp b{background:#fff;font-weight:600}.stp span{transition:background .15s}.stp span:hover,.stp span.hl{background:#e3e3df}
+.ptr{position:absolute;width:14px;height:20px}
+.inp{width:70%;height:42px;border:1px solid #e3e1dc;background:#fff;padding:0 14px;font:400 15px/1 var(--font);color:#14110d;border-radius:0;outline:0}.inp::placeholder{color:#8893a0}.inp:focus{border-color:#14110d}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.ba>div{background:#fff;color:#14110d;border-radius:4px;padding:16px;display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:center}
+.ba .stage{height:76px;margin:0}.ba small{display:block;font:500 11px/1.4 var(--mono);text-transform:uppercase;margin-bottom:6px}.ba p{margin:0;font-size:13px;line-height:1.46;color:var(--text2)}
+/* 05 button hover */
+.rules{display:grid;grid-template-columns:848fr 268fr;gap:12px}
+.rule{background:#fff;color:#14110d;border-radius:4px;padding:16px}
+.rule .stage{height:150px;display:flex;align-items:center;justify-content:center;gap:26px;margin-bottom:14px}
+.rule h4{margin:0 0 12px;font:600 15px/1.27 var(--font)}.rule p{margin:0;font-size:13px;line-height:1.46;color:var(--text2)}
+.bx{display:grid;justify-items:center;gap:20px}.bx small{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text2)}
+.btn{display:inline-block;padding:20px 30px;font:600 14px/1 var(--font);border:1px solid #14110d;background:#14110d;color:#fff;transition:box-shadow .12s;position:relative}
+.btn.o{background:#fff;color:#14110d}
+.btn:hover,.btn.h{box-shadow:8px 8px 0 #14110d}.btn:not(.o):hover::after,.btn.h:not(.o)::after{content:"";position:absolute;inset:2px;border:1px solid #fff}
+.sq{width:48px;height:48px;display:grid;place-items:center;border:1px solid #14110d;background:#fff;color:#14110d;font-size:18px;transition:background .15s,color .15s}.sq b{font-weight:500;transition:transform .25s var(--ease)}
+.sq:hover,.sq.h{background:#14110d;color:#fff}.sq:hover b,.sq.h b{transform:rotate(-45deg)}
+.ar{color:var(--text2);font-size:14px}
+/* 06 search */
+.two{display:grid;grid-template-columns:1fr;gap:28px}.two img{width:100%;height:auto;border-radius:2px}
+@media (max-width:1180px){.rules{grid-template-columns:1fr}.rule .stage{flex-wrap:wrap;height:auto;padding:26px 12px;gap:22px 20px}}
+@media (max-width:900px){.mc{padding:20px}.mh{grid-template-columns:1fr;row-gap:14px}.mh h3{font-size:24px}.three,.mrow,.two,.rules,.ba{grid-template-columns:1fr}.sts{grid-template-columns:1fr 1fr}.rule .stage{flex-wrap:wrap;height:auto;padding:22px 10px;gap:20px 18px}.rule .stage .gap{flex-basis:100%;height:0}.ba>div{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.pre .cov{display:none}}
+</style>
+<section class="band dark sec" id="motion">
+  <div class="wrap">
+    <div class="hd rv"><div><p class="kick">[ Motion ]</p><h2>Six animations I designed that run on the live site</h2></div><p>Each one was specified for development and is in production on 23merch.com. On this page they are live too, not screenshots.</p></div>
+
+    <div class="mc rv">
+      <div class="mh"><h3><small>01</small>X-ray hero</h3><div><p>Product wireframes on the first screen. Moving the cursor works as an x-ray: inside the lens the real product shows through. On phones the same scan runs on tap. Products float slowly, the headline rises word by word.</p><span class="mtag">Cursor, tap, idle float</span></div></div>
+      <div class="three">
+        <div><div class="xray mini" data-xray="follow" data-click style="--x:64%;--y:44%;--r:16%"><img src="img/hero-wire.webp" alt="" width="1680" height="957" loading="eager"><img class="real" src="img/hero-photo.webp" alt="" loading="lazy"><i class="ring"></i></div><p class="capm">The scan follows the cursor</p></div>
+        <div><div class="xray mini" data-xray="sweep" data-click style="--x:36%;--y:60%;--r:16%"><img src="img/hero-wire.webp" alt="" width="1680" height="957" loading="eager"><img class="real" src="img/hero-photo.webp" alt="" loading="lazy"><i class="ring"></i></div><p class="capm">Photo inside the lens, wireframe outside</p></div>
+        <div><div class="xray mini" data-xray="tap" data-click style="--x:84%;--y:66%;--r:16%"><img src="img/hero-wire.webp" alt="" width="1680" height="957" loading="eager"><img class="real" src="img/hero-photo.webp" alt="" loading="lazy"><i class="ring"></i></div><p class="capm">On touch screens the lens appears on tap</p></div>
+      </div>
+    </div>
+
+    <div class="advpin" id="advPin"><div class="mc" id="advCard">
+      <div class="mh"><h3><small>02</small>Thread and needle</h3><div><p>The advantages section pins and its cards move sideways. A needle stitches a thread under them as you scroll: the dotted line ahead turns into a solid seam behind.</p><span class="mtag">Scroll-driven, pinned</span></div></div>
+      <div class="adv" id="adv"><img class="h" src="img/adv-head.webp" alt="" loading="lazy"><div class="t" id="advT"><img src="img/adv-track.webp" alt="The advantages section of the site: five numbered cards" loading="lazy">
+        <svg viewBox="0 0 1410 70" aria-hidden="true"><path id="thD" d="M0 42.7441C19.5833 33.5178 15.9565 25.1191 58.75 25.1191C101.544 25.1191 133.457 60.3691 176.25 60.3691C219.044 60.3691 250.957 25.1191 293.75 25.1191C336.544 25.1191 368.457 60.3691 411.25 60.3691C454.044 60.3691 485.957 25.1191 528.75 25.1191C571.544 25.1191 603.457 60.3691 646.25 60.3691C689.044 60.3691 720.957 25.1191 763.75 25.1191C806.544 25.1191 838.457 60.3691 881.25 60.3691C924.044 60.3691 955.957 25.1191 998.75 25.1191C1041.54 25.1191 1073.46 60.3691 1116.25 60.3691C1159.04 60.3691 1190.96 25.1191 1233.75 25.1191C1276.54 25.1191 1308.46 60.3691 1351.25 60.3691C1383.56 60.3691 1390.42 51.9705 1410 42.7441" stroke-width="1.88" stroke-linecap="round" stroke-dasharray="0.1 5.7"/><path id="thS" d="M0 42.7441C19.5833 33.5178 15.9565 25.1191 58.75 25.1191C101.544 25.1191 133.457 60.3691 176.25 60.3691C219.044 60.3691 250.957 25.1191 293.75 25.1191C336.544 25.1191 368.457 60.3691 411.25 60.3691C454.044 60.3691 485.957 25.1191 528.75 25.1191C571.544 25.1191 603.457 60.3691 646.25 60.3691C689.044 60.3691 720.957 25.1191 763.75 25.1191C806.544 25.1191 838.457 60.3691 881.25 60.3691C924.044 60.3691 955.957 25.1191 998.75 25.1191C1041.54 25.1191 1073.46 60.3691 1116.25 60.3691C1159.04 60.3691 1190.96 25.1191 1233.75 25.1191C1276.54 25.1191 1308.46 60.3691 1351.25 60.3691C1383.56 60.3691 1390.42 51.9705 1410 42.7441" stroke-width="1.88"/><g id="ndl"><g transform="translate(-482.5 -36.6)"><path d="M492.597 30.3286C490.233 29.2715 486.62 30.1908 484.14 32.4236C482.581 33.8003 481.535 35.2914 480.77 36.4473" stroke-width="1.88" stroke-linecap="round"/><path d="M485.307 34.9842C484.371 33.1752 485.259 31.4813 487.068 30.5455L510.738 19.359L535.401 9.06978L512.753 23.2552L489.947 36.1115C488.138 37.0473 486.243 36.7931 485.307 34.9842Z" style="fill:#f8f8f8" stroke-width="1.175" stroke-linejoin="round"/><path d="M488.697 31.9942L496.211 28.107C496.469 27.9734 496.77 27.9478 497.047 28.036C497.324 28.1242 497.555 28.3188 497.689 28.5772C497.822 28.8355 497.848 29.1363 497.76 29.4135C497.672 29.6907 497.477 29.9215 497.219 30.0551L489.704 33.9423C489.446 34.0759 489.145 34.1014 488.868 34.0133C488.591 33.9251 488.36 33.7304 488.227 33.4721C488.093 33.2138 488.067 32.9129 488.156 32.6358C488.244 32.3586 488.438 32.1278 488.697 31.9942Z" stroke-width="1.175"/><path d="M492.957 31.0239C492.453 33.5643 489.615 35.9825 486.36 36.7163C484.336 37.1937 482.514 37.1859 481.129 37.1426" stroke-width="1.88" stroke-linecap="round"/></g></g></svg></div></div>
+    </div></div>
+
+    <div class="mrow">
+      <div class="mc rv">
+        <div class="mh col"><h3><small>03</small>Preloader</h3><div><p>The logo is painted in while corner marks blink, then the page opens.</p><span class="mtag">On load</span></div></div>
+        <div class="pre"><img src="img/preloader.webp" alt="The preloader on a phone: the 23 Merch logo" loading="lazy"><i class="cov"></i><i class="mk"></i><i class="mk"></i><i class="mk"></i><i class="mk"></i></div>
+      </div>
+      <div class="mc rv">
+        <div class="mh col"><h3><small>04</small>Custom cursor</h3><div><p>A small ring replaces the system cursor and blends with the page. It grows over large targets and steps aside on small controls, where the system pointer is more precise.</p><span class="mtag">Hover, small targets, touch</span></div></div>
+        <div class="sts">
+          <div class="stc s1"><div class="stage"><i class="rg"></i></div><h4><small>1</small>Default</h4><p>16px ring, 1.5px stroke, no fill. Follows the pointer with light smoothing (lerp 0.2).</p></div>
+          <div class="stc s2"><div class="stage" data-click><span class="bq">Запит</span><i class="rg"></i></div><h4><small>2</small>Hover: large targets</h4><p>Buttons from 48px, cards, menu items. The ring grows to 40px with a 10% fill, 160ms ease-out.</p></div>
+          <div class="stc s3"><div class="stage"><span class="stp" data-sys><span class="hl">−</span><b>30</b><span>+</span><svg class="ptr" style="left:14px;top:22px" viewBox="0 0 14 20"><path d="M1 1v15l4-3.6 2.6 6 2.4-1-2.6-6H13z" fill="#fff" stroke="#14110d" stroke-width="1.2" stroke-linejoin="round"/></svg></span></div><h4><small>3</small>Hover: small controls</h4><p>Anything under 44px: stepper, close, checkbox, radio, swatch, pagination. The ring hides, the system pointer takes over.</p></div>
+          <div class="stc s4"><div class="stage"><input class="inp" placeholder="Ваше ім’я" aria-label="Text field example"></div><h4><small>4</small>Text fields</h4><p>Input, textarea, search: the ring hides and the text cursor shows.</p></div>
+        </div>
+        <div class="ba">
+          <div><div class="stage"><span class="stp"><span>−</span><b>30</b><span>+</span><i class="rg" style="left:auto;right:-1px;width:44px;height:44px;margin:-22px 0 0;background:rgba(20,17,13,.1)"></i></span></div><div><small style="color:#c0392b">Before</small><p>The ring grew on hover and covered the + button.</p></div></div>
+          <div><div class="stage"><span class="stp" data-sys><span class="hl">−</span><b>30</b><span>+</span><svg class="ptr" style="left:14px;top:22px" viewBox="0 0 14 20"><path d="M1 1v15l4-3.6 2.6 6 2.4-1-2.6-6H13z" fill="#fff" stroke="#14110d" stroke-width="1.2" stroke-linejoin="round"/></svg></span></div><div><small>After</small><p>System pointer, the control under it is highlighted. You see what you click.</p></div></div>
+        </div>
+        <p class="capm" style="margin-top:20px">Touch devices (pointer: coarse): the custom cursor is not rendered at all.</p>
+      </div>
+    </div>
+
+    <div class="mc rv">
+      <div class="mh"><h3><small>05</small>Button hover</h3><div><p>On hover a button gets a hard offset shadow, 8px down and right, in the brutalist style of the site. The fill stays, nothing fades: the shadow simply appears.</p><span class="mtag">Hover, focus, press</span></div></div>
+      <div class="rules">
+        <div class="rule"><div class="stage">
+          <div class="bx"><span class="btn" data-click>Консультація</span><small>Default</small></div><span class="ar">→</span><div class="bx"><span class="btn h">Консультація</span><small>Hover</small></div><i class="gap"></i>
+          <div class="bx"><span class="btn o" data-click>Каталог</span><small>Default</small></div><span class="ar">→</span><div class="bx"><span class="btn o h">Каталог</span><small>Hover</small></div></div>
+          <h4>Hard shadow</h4><p>The same rule for the primary and the outline button, on hover, focus and press.</p></div>
+        <div class="rule"><div class="stage" style="gap:18px"><span class="sq" data-click><b>→</b></span><span class="ar">→</span><span class="sq h"><b>→</b></span></div><h4>Card arrow</h4><p>On catalog cards the square button inverts and the arrow turns 45°.</p></div>
+      </div>
+    </div>
+
+    <div class="mc rv" style="margin-bottom:0">
+      <div class="mh"><h3><small>06</small>Search panel</h3><div><p>The search opens as a panel under the header with a skeleton first, then suggestions and products appear while typing.</p><span class="mtag">Open, type, empty state</span></div></div>
+      <div class="two"><div><img src="img/search1.webp" alt="Search panel opened: popular categories and products" width="1385" height="530" loading="lazy"><p class="capm">Opened, field in focus</p></div><div><img src="img/search2.webp" alt="Search panel while typing: suggestions and products" width="1385" height="570" loading="lazy"><p class="capm">Typing: suggestions and products</p></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.treew{overflow-x:auto}
+.tree{position:relative;aspect-ratio:1126/591;max-width:1126px;min-width:760px;container-type:inline-size}
+.tree>*{position:absolute}
+.tree .b{display:grid;place-items:center;width:16.87%;height:9.14%;border:1px solid #d9d6cf;border-radius:.8cqw;background:#fff;font:500 1.49cqw/1 var(--font);color:#14110d;opacity:0;transform:translateY(1cqw);transition:opacity .5s var(--ease),transform .5s var(--ease);transition-delay:calc(var(--l)*.28s)}
+.tree .b.k{background:#14110d;color:#fff;border-color:#14110d}
+.tree .ln{background:#66635e;transform:scale(0);transition:transform .45s var(--ease);transition-delay:calc(var(--l)*.28s - .14s)}
+.tree .v{width:2px;transform-origin:50% 0}.tree .hz{height:2px;transform-origin:50% 50%}
+.tree.go .b,.tree.go .sys,.tree.go .nt{opacity:1;transform:none}.tree.go .ln{transform:none}
+.tree .sys{left:58.17%;top:45.5%;width:36.3%;height:27.2%;border:1px solid #66635e;border-radius:1cqw;padding:1.7cqw 2.1cqw;opacity:0;transition:opacity .5s;transition-delay:.7s}
+.tree .sys small{display:block;font:500 1.19cqw/1 var(--mono);color:#66635e;margin-bottom:1.2cqw}
+.tree .sys div{display:flex;flex-wrap:wrap;gap:.8cqw}.tree .sys span{padding:.85cqw 1.3cqw;border:1px solid #d9d6cf;border-radius:.6cqw;background:#fff;font:500 1.39cqw/1 var(--font)}
+.tree .nt{left:58.17%;top:77.3%;font:500 1.29cqw/1.3 var(--mono);color:#66635e;opacity:0;transition:opacity .5s 1.2s}
+@media (prefers-reduced-motion:reduce){.tree .b,.tree .sys,.tree .nt{opacity:1;transform:none}.tree .ln{transform:none}}
+</style>
+<section class="band w sec" id="structure">
+  <div class="wrap">
+    <div class="hd rv"><div><p class="kick">[ Structure ]</p><h2>A clear path from browsing to a request</h2></div><p>No online checkout: every route leads to a set of products and a request, while trust pages and service states support the decision.</p></div>
+    <div class="treew"><div class="tree" id="tree"></div></div>
+  </div>
+</section>
+
+<style>
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.lift img{border-radius:8px;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}.lift:hover img{transform:translateY(-8px);box-shadow:0 30px 50px -30px rgba(17,17,17,.35)}
+@media (max-width:900px){.pair{grid-template-columns:1fr;gap:28px}}
+</style>
+<section class="band sec" id="catalog">
+  <div class="wrap">
+    <div class="hd rv"><div><p class="kick">[ Catalog &amp; product ]</p><h2>Products grouped the way buyers think</h2></div><p>Categories with photo cards and quick filters, then a product page that explains decoration options before the request.</p></div>
+    <div class="pair">
+      <figure class="fig lift rv" data-click><img src="img/browser-catalog.webp" alt="Catalog page with categories, icons and filters" width="932" height="767" loading="lazy"><figcaption>Catalog with categories and filters</figcaption></figure>
+      <figure class="fig lift rv" data-click style="--d:.12s"><img src="img/browser-product.webp" alt="Product page with fabric options and price by quantity" width="938" height="772" loading="lazy"><figcaption>Product page with decoration options</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.req{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.req>div{opacity:0;transform:translateY(40px);transition:opacity .7s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i)*.35s)}.req.in>div{opacity:1;transform:none}
+.req h4{display:flex;align-items:center;gap:12px;margin:0 0 20px;font:500 17px/1 var(--font)}
+.req h4 i{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;font:500 13px/1 var(--mono);font-style:normal;color:#14110d;box-shadow:inset 0 0 0 1.5px #14110d;transition:background .4s,color .4s;transition-delay:calc(var(--i)*.35s + .35s)}
+.req.in h4 i{background:#14110d;color:#fff}
+.req img{width:min(264px,100%);height:auto}.req p{margin:20px 0 0;font-size:15.5px;color:#66635e}
+@media (min-width:901px) and (max-height:960px){.req img{width:min(264px,100%,calc((100vh - 230px)*.468))}}
+@media (max-width:900px){.req{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 40px 8px;gap:36px}.req>div{flex:0 0 72%;scroll-snap-align:center;opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.req>div{opacity:1;transform:none}.req h4 i{background:#14110d;color:#fff}}
+</style>
+<section class="band w sec" id="request">
+  <div class="wrap">
+    <div class="hd rv"><div><p class="kick">[ Request instead of checkout ]</p><h2>A request flow instead of checkout</h2></div><p>Corporate orders need a quote, not a card payment. Users build a set of products, send one request and see what happens next.</p></div>
+    <div class="req rv" style="opacity:1;transform:none">
+      <div style="--i:0"><h4><i>1</i>Pick a product</h4><img src="img/req1.webp" alt="Product page on a phone" width="449" height="959" loading="lazy"><p>Add it to the set with a quantity</p></div>
+      <div style="--i:1"><h4><i>2</i>Review the set</h4><img src="img/req2.webp" alt="The set of products with quantities" width="452" height="965" loading="lazy"><p>Adjust quantities, no prices yet</p></div>
+      <div style="--i:2"><h4><i>3</i>Send a request</h4><img src="img/req3.webp" alt="The request form and next steps" width="455" height="971" loading="lazy"><p>Contacts and the next steps</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.deco img{width:100%;height:auto;border-radius:10px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:40px}
+.cols3 small{font:500 14.5px/1 var(--mono);color:#66635e}.cols3 h4{margin:8px 0 8px;font:500 20px/1.3 var(--font)}.cols3 p{margin:0;font-size:16.5px;line-height:1.45;color:#66635e}
+@media (max-width:900px){.cols3{grid-template-columns:1fr;gap:24px;margin-top:28px}.decow{overflow-x:auto;margin:0 -20px;padding:0 20px}.decow img{width:880px;max-width:none}}
+</style>
+<section class="band w sec" id="decoration" style="padding-top:0">
+  <div class="wrap">
+    <div class="hd rv"><div><p class="kick">[ Decoration methods ]</p><h2>Decoration methods shown with AI visuals</h2></div><p>Clients choose a method by seeing it. I created macro visuals for all ten methods with AI image and video generation in Higgsfield.</p></div>
+    <div class="deco decow rv"><img src="img/deco.webp" alt="Three decoration method cards with macro visuals: engraving, embroidery, UV print" width="1680" height="559" loading="lazy"></div>
+    <div class="cols3">
+      <div class="rv"><small>01</small><h4>Reference</h4><p>Footage of the studio’s own machines as the starting point, so every shot shows real equipment.</p></div>
+      <div class="rv" style="--d:.1s"><small>02</small><h4>Generation</h4><p>Stills and short clips generated in Higgsfield, keeping the real workshop look: warm light, wear, loose threads.</p></div>
+      <div class="rv" style="--d:.2s"><small>03</small><h4>Branding</h4><p>23 Merch logo applied on the products, following each garment’s own orientation.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cases{display:grid;grid-template-columns:876fr 263fr;gap:61px;align-items:start}
+.cases .ph2 img{width:min(247px,100%)}
+@media (max-width:900px){.cases{grid-template-columns:1fr;gap:28px}.cases .ph2 img{width:200px}}
+</style>
+<section class="band sec" id="cases">
+  <div class="wrap">
+    <div class="hd rv"><div><p class="kick">[ Cases &amp; trust ]</p><h2>Real client cases do the selling</h2></div><p>Case pages show the task, the solution, the set of products and the result, so new clients see what they can get.</p></div>
+    <div class="cases">
+      <figure class="fig lift rv" data-click><img src="img/case-browser.webp" alt="Client case page on desktop: Uklon event merch" width="1402" height="925" loading="lazy"><figcaption>Client case page on desktop</figcaption></figure>
+      <figure class="fig ph2 rv" style="--d:.15s"><img src="img/case-phone.webp" alt="The same client case on a phone" width="420" height="898" loading="lazy"><figcaption>The same story on mobile</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-bottom:26px}
+.stats div{border:1px solid #dedbd4;border-radius:11px;padding:22px 24px}
+.stats b{display:block;font:500 45px/1.2 var(--font);font-variant-numeric:tabular-nums}.stats span{font-size:16.5px;color:#66635e}
+.lib{display:grid;grid-template-columns:1fr 1fr;gap:26px}.lib img{width:100%;height:auto}.lib .full{grid-column:1/-1}
+@media (max-width:900px){.stats{grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.stats div{padding:16px}.stats b{font-size:34px}.lib{grid-template-columns:1fr;gap:12px}.lib .sc{overflow-x:auto;margin:0 -20px;padding:0 20px}.lib .sc img{width:820px;max-width:none}}
+</style>
+<section class="band w sec" id="library">
+  <div class="wrap">
+    <div class="hd rv"><div><p class="kick">[ Component library ]</p><h2>A component library behind every page</h2></div><p>A selection from the 23 Merch design system. Every component is built with its full set of states (default, hover, focus, filled, error and disabled) and has a mobile counterpart. Shown here is a small part of it.</p></div>
+    <div class="stats" id="stats"><div class="rv"><b data-n="118">118</b><span>components</span></div><div class="rv" style="--d:.08s"><b data-n="161">161</b><span>variants</span></div><div class="rv" style="--d:.16s"><b data-n="42">42</b><span>catalog icons</span></div><div class="rv" style="--d:.24s"><b data-n="2">2</b><span>breakpoints</span></div></div>
+    <div class="lib">
+      <div class="full sc rv"><img src="img/lib-header.webp" alt="Header component with the search open" width="1800" height="627" loading="lazy"></div>
+      <div class="rv"><img src="img/lib-buttons.webp" alt="Buttons: default, hover with a hard shadow, disabled" width="940" height="660" loading="lazy"></div>
+      <div class="rv" style="--d:.1s"><img src="img/lib-forms.webp" alt="Form fields: inputs, selects, stepper, checkbox, radio" width="951" height="668" loading="lazy"></div>
+      <div class="full sc rv"><img src="img/lib-cards.webp" alt="Product card: default, hover, default" width="1800" height="731" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.icons{display:grid;grid-template-columns:793fr 387fr;gap:20px;align-items:start}
+.icons .set{position:relative;border-radius:4px;overflow:hidden}.icons .set::after{content:"";position:absolute;inset:0;background:var(--bg);transform-origin:50% 100%;transition:transform 1.8s var(--ease) .2s}.icons .set.go::after{transform:scaleY(0)}
+.icons .set img{width:100%;height:auto}
+.facts{display:grid;gap:12px}.facts div{background:#fff;border:1px solid var(--line);padding:24px}
+.facts b{display:block;font:700 36px/1 var(--font)}.facts span{display:block;font-size:14px;color:var(--text2);margin-top:8px}
+@media (max-width:900px){.icons{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.icons .set::after{display:none}}
+</style>
+<section class="band sec" id="icons">
+  <div class="wrap">
+    <div class="hd rv"><div><p class="kick">[ Icons ]</p><h2>A custom icon set for the catalog</h2></div><p>Every catalog category has its own icon, drawn to one grid and one stroke weight so 42 of them read as a single family.</p></div>
+    <div class="icons">
+      <div class="set" id="icoSet"><img src="img/icons.webp" alt="The catalog icon set: 42 icons in seven groups" width="1427" height="1165" loading="lazy"></div>
+      <div class="facts"><div class="rv"><b>42</b><span>catalog icons, one per category</span></div><div class="rv" style="--d:.1s"><b>1.5px</b><span>stroke on a single grid</span></div><div class="rv" style="--d:.2s"><b>2</b><span>sizes exported for desktop and mobile</span></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.mobs{display:grid;grid-template-columns:repeat(5,1fr);gap:32px}
+.mobs>div{opacity:0;transform:translateX(80px);transition:opacity .7s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--i)*.1s)}.mobs.in>div{opacity:1;transform:none}
+.mobs img{width:100%;height:auto}.mobs p{margin:18px 0 0;font:500 16.5px/1.2 var(--font)}
+@media (max-width:900px){.mobs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 56px 8px;gap:28px}.mobs>div{flex:0 0 60%;scroll-snap-align:center;opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.mobs>div{opacity:1;transform:none}}
+</style>
+<section class="band w sec" id="mobile">
+  <div class="wrap">
+    <div class="hd rv"><div><p class="kick">[ Mobile ]</p><h2>The full experience on a phone</h2></div><p>Every page has its own mobile layout, from the catalog with a filter sheet to a compact client case.</p></div>
+    <div class="mobs rv" style="opacity:1;transform:none">
+      <div style="--i:0"><img src="img/mob1.webp" alt="Home page on a phone" width="384" height="814" loading="lazy"><p>Home</p></div><div style="--i:1"><img src="img/mob2.webp" alt="Catalog on a phone" width="386" height="819" loading="lazy"><p>Catalog</p></div><div style="--i:2"><img src="img/mob3.webp" alt="Product page on a phone" width="388" height="823" loading="lazy"><p>Product</p></div><div style="--i:3"><img src="img/mob4.webp" alt="Your set on a phone" width="390" height="828" loading="lazy"><p>Your set</p></div><div style="--i:4"><img src="img/mob5.webp" alt="Client case on a phone" width="392" height="832" loading="lazy"><p>Client case</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.more{background:#111;color:#fff;padding:120px 0 0;position:relative}
+.more .kick{margin-bottom:48px;color:var(--dtext)}
+.proj{display:grid;grid-template-columns:407fr 508fr 1fr auto;align-items:center;padding:31px 0;border-top:1px solid rgba(255,255,255,.16)}
+.proj h3{font-size:34px;margin:0;transition:transform .35s var(--ease)}
+.proj p{margin:0;font-size:15px;line-height:1.5;color:var(--dtext);max-width:488px}.proj .ar2{font-size:22px;transition:transform .35s var(--ease)}
+.proj:hover h3{transform:translateX(14px)}.proj:hover .ar2{transform:translateX(6px)}
+.proj img{display:none}
+.pcover{position:fixed;left:0;top:0;width:240px;height:180px;border-radius:4px;object-fit:cover;pointer-events:none;opacity:0;transform:translate(-999px,-999px);transition:opacity .25s;z-index:60;box-shadow:0 30px 60px -24px rgba(0,0,0,.7)}
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.16);margin-top:100px;padding:28px 0;font:600 15px/1 var(--font)}.foot nav{display:flex;gap:28px}
+@media (max-width:900px){.more{padding-top:56px}.more .kick{margin-bottom:24px}.proj{grid-template-columns:64px 1fr auto;gap:4px 14px;padding:18px 0}.proj img{display:block;width:64px;height:48px;border-radius:4px;object-fit:cover;grid-row:1/3}.proj h3{font-size:23px;grid-column:2}.proj p{grid-column:2;font-size:13px}.proj .ar2{grid-row:1/3;grid-column:3}.proj i{display:none}.pcover{display:none}.foot{margin-top:48px;flex-direction:column;gap:18px;align-items:flex-start}.foot nav{gap:18px;flex-wrap:wrap}}
+</style>
+<section class="more" id="more">
+  <div class="wrap">
+    <p class="kick">[ More projects ]</p>
+    <div id="projects"></div>
+    <div class="foot"><img src="../../img/logo-light.svg" alt="Yevhen Aleksandrov" width="184" height="24"><nav><a class="ul" href="mailto:aleksandrovyevhen@gmail.com">Email me</a><a class="ul" href="https://t.me/artaleksandrov">Chat on Telegram</a><a class="ul" href="https://www.linkedin.com/in/yevhen-aleksandrov-52471526b/">LinkedIn</a></nav></div>
+  </div>
+  <img class="pcover" id="pcover" alt="">
+</section>
+
+<script src="../../js/base.js"></script>
+<script>
+const PROJECTS=[['duskmap','Duskmap','My own Android product: a companion app for GTA 6 with a map, a progress tracker and a guide','duskmap'],
+ ['fadeback','Fadeback','A redesign of an AI photo restoration app that shows the result before asking for anything','fadeback'],
+ ['unknot','Unknot','A reflection journal for iOS and Android where a thread untangles with every answer','unknot'],
+ ['vibe-hire','Vibe Hire','An iOS job-search app that matches people by soft skills and explains why each job fits','vibe-hire'],
+ ['sprintly','Sprintly','An iOS planner for personal and shared tasks, from daily planning to team rooms','sprintly'],
+ ['vehicle-dashboard','Vehicle Dashboard','A real-time telemetry dashboard for a self-driving car, built for an investor presentation','dashboard']];
+const READY=new Set(['duskmap','fadeback','unknot','vibe-hire','sprintly','23-merch','vehicle-dashboard']); // ids of case pages that are already transferred
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedia('(pointer:coarse)').matches;
+const onView=(el,fn,opt={threshold:.3})=>{const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fn(e.target);o.unobserve(e.target)}}),opt);o.observe(el)};
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+
+// headline rises word by word
+{const h=$('#h1');h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span style="--i:${i}">${w}</span>`).join(' ')}
+if(touch)$('#hintT').textContent='Tap the scene: the x-ray scanner shows the real product under your finger';
+
+$('#projects').innerHTML=PROJECTS.map(([id,t,d,c])=>{const ok=READY.has(id);return `<a class="proj" href="${ok?`../${id}/index.html`:'#more'}" ${ok?'':`data-soon="${t} case is being moved to this site"`} data-cover="../../img/covers/${c}.webp"><img src="../../img/covers/${c}.webp" alt="" loading="lazy"><h3>${t}</h3><p>${d}</p><i></i><span class="ar2">→</span></a>`}).join('');
+
+// the ring cursor steps aside on small controls and text fields
+addEventListener('mousemove',e=>{const c=$('.cur');if(c)c.classList.toggle('off',!!e.target.closest('[data-sys],input'))},{passive:true});
+
+// X-ray scenes. follow: the lens follows the pointer and drifts on its own while idle. sweep: drifts only. tap: appears where a tap lands.
+$$('.xray').forEach((el,idx)=>{
+  const mode=el.dataset.xray,cs=getComputedStyle(el);let x=parseFloat(cs.getPropertyValue('--x'))/100,y=parseFloat(cs.getPropertyValue('--y'))/100;const R=parseFloat(cs.getPropertyValue('--r'))/100;
+  let tx=x,ty=y,r=(mode==='tap'&&!reduce)?0:1,tr=r,hot=false,seen=false,t0=performance.now()+idx*900,last=0;
+  const put=()=>{el.style.setProperty('--x',x*100+'%');el.style.setProperty('--y',y*100+'%');el.style.setProperty('--rr',R*r*el.clientWidth+'px')};
+  const at=e=>{const b=el.getBoundingClientRect();tx=clamp((e.clientX-b.left)/b.width);ty=clamp((e.clientY-b.top)/b.height)};
+  el.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;hot=true;at(e)});
+  el.addEventListener('pointerleave',()=>{hot=false});
+  el.addEventListener('pointerdown',e=>{at(e);x=tx;y=ty;r=.3;tr=1;hot=true;last=performance.now();if(e.pointerType==='touch')setTimeout(()=>{hot=false},2600)});
+  const taps=[[.84,.66],[.46,.5],[.22,.7],[.66,.3]];let ti=0;
+  function frame(now){if(seen){
+    const t=(now-t0)/1000;
+    if(!hot&&!reduce){if(mode==='tap'){if(now-last>2200){last=now;[tx,ty]=taps[ti++%taps.length];x=tx;y=ty;r=.2;tr=1;setTimeout(()=>{tr=0},1500)}}
+      else{tx=.5+.34*Math.sin(t*.42+idx);ty=.52+.26*Math.sin(t*.63+idx*2)}}
+    const k=hot?.2:.05;x+=(tx-x)*k;y+=(ty-y)*k;r+=(tr-r)*.14;put()}
+    requestAnimationFrame(frame)}
+  new IntersectionObserver(es=>es.forEach(e=>{seen=e.isIntersecting})).observe(el);put();addEventListener('resize',put);requestAnimationFrame(frame)});
+
+// Structure tree: boxes and lines use the coordinates of the Figma diagram (1126 x 591)
+{const W=1126,H=591,B=[[448,0,'Home',0,1],[0,134,'Catalog',1],[218,134,'Decoration methods',1],[437,134,'Portfolio',1],[655,134,'About',1],[873,134,'Contacts',1],[0,269,'Product page',2],[437,269,'Client case',2],[0,403,'Your set',3],[0,537,'Request sent',4,1]],
+ V=[[532,54,40,1],[95,94,40,1],[313,94,40,1],[532,94,40,1],[750,94,40,1],[968,94,40,1],[95,188,81,2],[532,188,81,2],[95,322,81,3],[95,457,81,4]];
+ let h=`<i class="ln hz" style="left:${95/W*100}%;top:${94/H*100}%;width:${875/W*100}%;--l:1"></i>`;
+ V.forEach(([x,y,len,l])=>h+=`<i class="ln v" style="left:${x/W*100}%;top:${y/H*100}%;height:${len/H*100}%;--l:${l}"></i>`);
+ B.forEach(([x,y,t,l,k])=>h+=`<div class="b${k?' k':''}" style="left:${x/W*100}%;top:${y/H*100}%;--l:${l}">${t}</div>`);
+ h+=`<div class="sys"><small>SERVICE STATES</small><div><span>Search</span><span>404</span><span>500</span><span>Preloader</span><span>Empty results</span></div></div><p class="nt">Every page is designed for desktop 1440 and mobile 390</p>`;
+ $('#tree').innerHTML=h}
+
+// Thread and needle: the card pins, the cards move sideways with the scroll and the needle sews along the dotted line
+const adv=$('#adv'),advT=$('#advT'),thS=$('#thS'),ndl=$('#ndl'),advPin=$('#advPin'),advCard=$('#advCard');
+const thLen=thS.getTotalLength(),ang=L=>{const a=thS.getPointAtLength(Math.max(0,L-4)),b=thS.getPointAtLength(Math.min(thLen,L+4));return Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI},A0=ang(thS.getTotalLength()*.345);
+thS.style.strokeDasharray=thLen;
+function advTop(){if(innerWidth<=900)return;const h=advCard.offsetHeight;advCard.style.top=Math.round(Math.min(84,innerHeight-h-16))+'px'}
+function thread(){let p;
+  if(reduce)p=.34;else if(innerWidth>900){const r=advPin.getBoundingClientRect(),top=parseFloat(advCard.style.top)||84,span=r.height-advCard.offsetHeight;p=span>0?clamp((top-r.top)/span):0;p=clamp((p-.06)/.88)}
+  else{const r=adv.getBoundingClientRect();p=clamp((innerHeight*.6-r.top)/(innerHeight*.7))}
+  const tw=advT.offsetWidth,fw=adv.offsetWidth;advT.style.transform=`translateX(${-p*Math.max(0,tw-fw*.945)}px)`;
+  const L=thLen*(.04+p*.93);thS.style.strokeDashoffset=thLen-L;const pt=thS.getPointAtLength(L);ndl.setAttribute('transform',`translate(${pt.x} ${pt.y}) rotate(${(ang(L)-A0)*.7})`)}
+addEventListener('resize',advTop);addEventListener('load',()=>{advTop();thread()});
+
+// Top bar: section counter in the site style
+const secs=$$('.sec'),cNum=$('#cNum'),cBar=$('#cBar');let cNow=0,ticking=false;
+function onScroll(){ticking=false;let n=1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<=innerHeight*.5)n=i+1});
+  if(n!==cNow){cNow=n;cNum.textContent=String(n).padStart(2,'0');cBar.style.width=n/secs.length*100+'%'}thread()}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});addEventListener('resize',onScroll);
+
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){$('#tree').classList.add('go');o.disconnect()}}),{threshold:.55}).observe($('#tree').parentElement);
+
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');o.disconnect()}}),{threshold:.04}).observe($('#icoSet'));
+
+// Component library: the four numbers count up
+onView($('#stats'),el=>{if(reduce)return;$$('b',el).forEach(b=>{const to=+b.dataset.n,t0=performance.now();const step=now=>{const k=clamp((now-t0)/1200);b.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})},{threshold:.5});
+
+// More projects: the cover trails the cursor a little and then settles
+{const cov=$('#pcover');let tx=0,ty=0,cx=0,cy=0,run=false,seen=false;
+ const tick=()=>{cx+=(tx-cx)*.16;cy+=(ty-cy)*.16;cov.style.transform=`translate(${cx}px,${cy}px) rotate(-3deg)`;if(run||Math.abs(tx-cx)+Math.abs(ty-cy)>.5)requestAnimationFrame(tick);else seen=false};
+ const aim=e=>{tx=e.clientX-120;ty=e.clientY-112;if(reduce){cx=tx;cy=ty}};
+ $$('.proj').forEach(a=>{a.addEventListener('mouseenter',e=>{aim(e);if(!seen){cx=tx;cy=ty+14;seen=true;requestAnimationFrame(tick)}run=true;cov.src=a.dataset.cover;cov.style.opacity=1});a.addEventListener('mouseleave',()=>{run=false;cov.style.opacity=0});a.addEventListener('mousemove',aim)})}
+
+// base.js ran before the lists above were built, so observe the new .rv blocks too
+{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.rv:not(.in)').forEach(n=>io.observe(n))}
+onScroll();
+</script>
+</body>
+</html>
